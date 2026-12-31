@@ -1,0 +1,1956 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#f8faff">
+<meta name="description" content="三道题找到你的 AI 学习路线，跟着七日课表每天做一件事，留下一份作品。">
+<title>AI 七日课表</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='white' stroke='%23ec5525' stroke-width='4'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='bold' font-size='30' text-anchor='middle' fill='%23152441'%3EAI%3C/text%3E%3C/svg%3E">
+<style>
+/* Shared colours and reading sizes */
+*{box-sizing:border-box}
+:root{
+  color-scheme:only light;
+  --ink:#152441;--body:#30405a;--muted:#4c5d75;--line:#d7e0ed;--control:#b9c8dc;
+  --paper:#fff;--base:#f8faff;--soft:#f3f7fe;--blue:#204fae;--green:#00654c;
+  --warm:#ad3510;--orange:#ec5525;--peach:#fff3ec;--purple:#6540ae;
+  --shadow:0 8px 28px #324e8110,0 2px 5px #324e8106;
+  --sub:14px;--fine:13px;--body-size:16px;--control-size:15px;--question:17px;
+  font:16px/1.62 "Inter","Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  color:var(--ink);background:var(--base);-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;
+}
+:root.large{--sub:17px;--fine:16px;--body-size:19px;--control-size:18px;--question:20px}
+body,h1,h2,h3,p{margin:0}
+body{min-height:100vh;min-height:100svh;isolation:isolate;overflow-x:hidden;font-size:var(--body-size)}
+body:before{
+  content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 95% 0%,#e5efff 0%,transparent 56%),
+    radial-gradient(ellipse at 1% 28%,#fff1e9 0%,transparent 39%),linear-gradient(#fff,#f4f7fd 80%);
+}
+body[data-page=home]:before{
+  background:radial-gradient(ellipse at 86% 34%,#dce9ff 0%,transparent 49%),
+    radial-gradient(ellipse at 7% 84%,#ffede1 0%,transparent 40%),
+    linear-gradient(125deg,#fffdfb 14%,#f6f9ff 65%,#f0efff);
+}
+body:has(dialog[open]){overflow:hidden}
+::selection{background:#fcdac6;color:#111d38}
+button,a,textarea{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button,a{
+  position:relative;cursor:pointer;border:none;background:none;display:inline-flex;align-items:center;
+  justify-content:center;gap:8px;padding:0;text-decoration:none;line-height:1.5;touch-action:manipulation;
+  transition:background-color .16s,transform .16s,color .16s,border-color .16s,box-shadow .16s;
+}
+button:active,a:active{transform:scale(.98)}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #244db9;outline-offset:3px}
+h1:focus{outline:none}
+em{font-style:normal}
+.ico{flex:none;vertical-align:middle}
+#root{max-width:1204px;padding:0 52px;margin:auto;overflow-x:clip}
+header,.tools,.identity,.tags,.actions,.fast,.modes,.duo{display:flex;align-items:center}
+header{justify-content:space-between;padding-top:clamp(24px,4.5vh,60px);gap:10px;position:relative;z-index:1}
+.identity{gap:15px;text-align:left}
+.mark{
+  display:grid;place-items:center;width:54px;aspect-ratio:1;flex:none;font:850 23px/1 Arial,sans-serif;
+  border:2.5px solid var(--orange);background:#fff;box-shadow:0 4px 16px #e457251a;border-radius:50%;
+  position:relative;letter-spacing:-.04em;
+}
+.mark:after{content:"";position:absolute;inset:5px;border:1px solid #ffa581;border-right-color:transparent;border-radius:50%;transform:rotate(-18deg)}
+.brand{font-size:21px;font-weight:780;line-height:1.35;letter-spacing:.015em;white-space:nowrap}
+.brand small,.choice small,.saved small,.option small{display:block;font-size:var(--sub);color:var(--muted);margin-top:4px;font-weight:400;letter-spacing:.01em}
+.brand small{font-size:13px}
+.tools{gap:11px}
+.my,.size-button{font-size:15px;font-weight:600;border-radius:30px;min-height:44px;color:var(--body);white-space:nowrap}
+.my{border:1px solid #c4d2e6;padding:0 19px;background:#fff;box-shadow:0 2px 5px #22356206}
+.my i{background:var(--orange);border-radius:50%;width:7px;height:7px}
+.size-button{padding:0 14px;gap:7px;border:1px solid transparent}
+.size-button>span{font:700 13px/1 Arial,sans-serif}
+.size-button>span span{font-size:19px}
+.size-button[aria-pressed=true]{color:var(--blue);background:#e5edff;border-color:#91ace1}
+.enter{animation:enter .26s ease-out}
+@keyframes enter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.primary,.secondary,.open{border-radius:15px;min-height:54px;padding:13px 21px;font-size:var(--body-size);font-weight:700}
+.primary{
+  color:#fff;background:linear-gradient(112deg,#c13a0a,#cf400d 68%,#c0390c);
+  box-shadow:0 8px 20px #c3441024,inset 0 1px 0 #ffffff26;border:1px solid #bb370e;
+}
+.secondary,.workbtn,.fast button{
+  min-height:46px;font-size:var(--control-size);padding:10px 17px;border-radius:13px;
+  border:1px solid var(--control);color:var(--body);background:var(--paper);font-weight:600;
+}
+.bare{width:44px;height:44px;color:var(--muted);border-radius:50%;flex:none}
+.text{font-weight:650;color:var(--warm);min-height:44px;min-width:44px}
+
+/* Landing */
+.home{padding:clamp(42px,7.5vh,96px) 0 clamp(30px,5vh,62px)}
+.hero{position:relative;isolation:isolate}
+.hero-copy{position:relative;width:55%;z-index:1}
+.speed{
+  display:inline-flex;align-items:center;gap:10px;padding:6px 14px;border:1px solid #addece;
+  border-radius:50px;color:var(--green);background:#e8f9f1;font-weight:600;font-size:var(--sub);
+}
+.speed i,.label i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#0b966f;box-shadow:0 0 0 4px #0b946a14}
+.hero h1{font-size:clamp(54px,min(5.1vw,8vh),76px);font-weight:850;line-height:1.23;letter-spacing:-.04em;margin:25px 0 18px}
+.subjects{color:#335cc6;white-space:nowrap;display:inline-block;font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif;letter-spacing:-.046em}
+.subjects em{color:#cb3f0f}
+.narrow{display:none}
+.hero-copy>p{font-size:var(--question);color:var(--body);line-height:1.86;max-width:535px;text-wrap:pretty}
+.primary.start{margin-top:31px;min-width:315px;min-height:61px;border-radius:16px;font-size:20px;gap:13px;letter-spacing:.025em}
+.start svg{transition:transform .2s}
+.assure,.resume{display:flex;align-items:center;font-size:var(--sub);margin-top:17px;color:var(--muted);gap:5px}
+.assure .ico{color:#08785d;margin-left:18px;stroke-width:2.6}
+.assure .ico:first-child{margin-left:0}
+.resume{font-size:var(--control-size);gap:9px;color:var(--blue);min-height:40px;font-weight:600}
+.cosmos{position:absolute;pointer-events:none;z-index:-1;width:63%;top:48%;right:-4.5%;transform:translateY(-50%);mask-image:radial-gradient(ellipse 65% 62%,black 60%,transparent 83%)}
+.sky{display:block;width:100%}
+.stats{
+  display:flex;align-items:center;position:relative;border:1px solid #d9e1ef;background:#ffffffed;
+  border-radius:22px;margin-top:clamp(42px,6.9vh,91px);padding:28px 0;box-shadow:var(--shadow);
+}
+.stats div{flex:1;display:flex;gap:14px;justify-content:center;align-items:center;font-size:var(--control-size);color:var(--body);line-height:1.3}
+.stats div+div{border-left:1px solid var(--line)}
+.stats b{font-size:33px;color:var(--ink);font-family:Arial,"Microsoft YaHei",sans-serif}
+.stats small{font-size:var(--sub);font-weight:600}
+
+/* Three questions */
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:44px}
+.nav b{font-size:var(--question);text-align:center}
+.nav>button:first-child{justify-self:start;margin-left:-10px}
+.nav>*:last-child{justify-self:end}
+.quiz{max-width:634px;margin:clamp(21px,4vh,52px) auto 0;padding-bottom:50px}
+.muted,.nav b span{color:var(--muted);font-size:var(--sub)}
+.nav b span{font-size:var(--body-size)}
+.meter{height:5px;background:#dfe6f2;border-radius:8px;overflow:hidden;margin:10px auto 0}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#ee5620,#b8668b,#3866d0);border-radius:8px}
+.quiz-title{padding:clamp(25px,3.8vh,51px) 0 clamp(22px,3.2vh,42px)}
+.quiz-title strong{font-size:var(--control-size);color:var(--warm)}
+.quiz-title h1{font-size:clamp(28px,3vw,38px);line-height:1.36;letter-spacing:-.03em;margin:10px 0;text-wrap:balance}
+.quiz-title p,.loading p,.modal-content p,.near{color:var(--muted);font-size:var(--body-size)}
+.choices{display:grid;gap:12px}
+.choice,.option{
+  background:var(--paper);border-radius:16px;min-height:81px;justify-content:flex-start;gap:18px;
+  text-align:left;padding:13px 20px;border:1px solid var(--line);font-weight:650;font-size:var(--question);
+  box-shadow:0 3px 12px #25365a08;
+}
+.choice b{flex:none;width:39px;height:39px;border-radius:12px;display:grid;place-items:center;background:#eaf1ff;color:var(--blue);font-size:var(--body-size)}
+.choice>span,.option>span,.locate span,.insight>div,.day-title span{min-width:0;text-wrap:balance}
+.choice .ico,.option .ico{margin-left:auto;color:#617696}
+.chosen{background:#eff5ff;border-color:#406aca;box-shadow:0 0 0 1px #406aca}
+.chosen b{background:var(--blue);color:white}
+.chosen .ico{color:var(--blue);stroke-width:2.6}
+.loading{text-align:center;padding:20vh 0 0}
+.spinner{border-radius:100%;width:110px;height:110px;border:1px solid #95acdf;position:relative;margin:0 auto 30px;animation:spin 1.7s linear infinite;background:conic-gradient(transparent 58%,#4478eb4d 100%)}
+.spinner:before{content:"";position:absolute;border-radius:100%;inset:21px;border:1px solid #a3b6da}
+.spinner:after,.spinner i{border-radius:50%;content:"";position:absolute;top:15px;left:50%;width:10px;height:10px;background:var(--orange);box-shadow:0 0 12px #ff612d6e}
+.spinner i{top:50%;background:#3157bc;box-shadow:0 0 15px #6398ff;transform:translate(-50%,-50%)}
+@keyframes spin{100%{transform:rotate(360deg)}}
+.loading h1{font-size:26px;margin-bottom:11px}
+
+/* Course order and seven daily exercises */
+.results{margin:35px auto 0;padding-bottom:64px}
+.results .nav{margin:0 0 27px}
+.route{
+  display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:30px;padding:34px 38px;
+  background:radial-gradient(ellipse at 0% 0%,#ffdfca99,transparent 60%),linear-gradient(115deg,#fffaf6,#fff 43%,#edf4ff);
+  border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);
+}
+.route-name small{color:var(--muted);font-size:var(--control-size)}
+.route-name h1{line-height:1.35;letter-spacing:-.025em;font-size:clamp(28px,3vw,42px);margin:9px 0 17px}
+.tags{gap:9px;flex-wrap:wrap}
+.tags>*{background:var(--paper);padding:7px 13px;border:1px solid var(--line);border-radius:30px;display:flex;font-size:var(--sub);align-items:center;color:var(--body);min-height:39px}
+.tags button{color:var(--blue);border-color:#c3d4f5;font-weight:600}
+.insight{padding-left:32px;border-left:1px solid #ccd6e6}
+.insight strong,.check strong{display:flex;align-items:center;gap:8px;color:var(--warm);font-size:var(--control-size)}
+.insight p,.course p,.avoid p{font-size:var(--body-size);line-height:1.8;color:var(--body);margin:10px 0 0}
+.insight>div{font-size:var(--control-size);margin-top:14px;color:var(--blue);font-weight:600}
+.fast{gap:12px;margin:17px 0 35px;justify-content:flex-end}
+.fast button:first-child,.open{background:var(--peach);color:var(--warm);border:1px solid #efaf93}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.columns section,.route>*{min-width:0}
+h2{font-size:24px;line-height:1.45;display:flex;gap:10px;align-items:baseline;letter-spacing:-.018em}
+h2 em{font-size:var(--body-size);font-weight:800;color:var(--warm)}
+.columns h2{margin:0 0 20px}
+#courses{display:grid;gap:16px}
+.course,.week-box,.avoid{padding:24px;background:var(--paper);border:1px solid var(--line);border-radius:21px;overflow:hidden;box-shadow:var(--shadow)}
+.course{background:radial-gradient(circle at calc(100% + 6px) -6px,var(--wash) 72px,transparent 73px),var(--paper)}
+.accent0{--accent:var(--warm);--highlight:#ee632d;--wash:#ffede3}
+.accent1{--accent:var(--blue);--highlight:#4476e2;--wash:#eaf0ff}
+.accent2{--accent:var(--purple);--highlight:#8756dc;--wash:#f3edff}
+.label{display:flex;align-items:center;gap:10px;font-weight:bold;color:var(--accent);font-size:var(--control-size)}
+.label i{background:var(--highlight);box-shadow:0 0 0 4px var(--wash);margin-left:4px}
+h3{font-size:21px;margin:11px 0 6px;line-height:1.5}
+.large h3{font-size:24px}
+.meta{color:var(--muted);font-size:var(--sub)}
+.meta span{margin:0 6px}
+.locate,.read{display:flex;align-items:flex-start;gap:8px;font-size:var(--sub);line-height:1.65;color:#374a68;margin-top:12px}
+.locate svg,.read svg{margin-top:4px}
+.locate svg{color:var(--blue)}
+.actions{gap:19px;flex-wrap:wrap;margin-top:16px}
+.open{min-height:44px;font-size:var(--control-size);padding:9px 14px;border-radius:11px}
+.search,.swap,.find{min-height:42px;font-size:var(--sub);color:var(--body);gap:5px;font-weight:600}
+.search{color:var(--blue)}
+.find{margin-left:auto;min-width:40px}
+.avoid{margin-top:17px;border-left:4px solid #8295b7;background:#f0f4fb;box-shadow:none}
+.avoid strong{color:#405372;font-size:var(--control-size)}
+.avoid p{margin-top:6px}
+.count,.day-title,.tasks>div,.modal-title,.saved,.pick-saved b{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.count{font-size:var(--control-size);color:var(--body);flex-wrap:wrap}
+.count b{font-size:1.35em;color:var(--ink)}
+.count button{color:var(--blue);min-height:40px;font-weight:600}
+.segments{display:flex;gap:5px;margin:11px 0 22px}
+.segments i{flex:1;background:#dce4f1;height:6px;border-radius:6px}
+.segments .lit{background:var(--orange)}
+.day{border-radius:15px;border:1px solid var(--line);background:#fcfdff;scroll-margin-top:18px;overflow:hidden}
+.day+.day{margin-top:11px}
+.day-title{width:100%;min-height:60px;padding:13px 16px;text-align:left;scroll-margin-top:14px;font-size:var(--body-size)}
+.day-title:focus-visible{outline-offset:-4px;border-radius:14px}
+.day-title b{font-size:1.05em;color:var(--blue);min-width:2.1em;font-family:Arial,sans-serif}
+.day-title span{flex:1}
+.day-title svg:last-child{color:#5e7393}
+.expanded .day-title svg:last-child{transform:rotate(180deg)}
+.day.done:not(.expanded){background:#f0fbf7;border-color:#bddfd1}
+.day.done .day-title b,.done .day-title svg:not(:last-child),.congrats{color:var(--green)}
+.expanded{background:#f5f8ff;border-color:#b4c9f2}
+.expanded .day-title{font-weight:700}
+.day-body{padding:0 16px 17px;color:var(--body);font-size:var(--body-size)}
+.read{margin:0;justify-content:flex-start;color:var(--blue);line-height:1.6;font-size:var(--control-size);font-weight:600}
+.day-hint{font-size:var(--sub);line-height:1.75;color:var(--muted);margin:7px 0 11px}
+.extra{color:var(--purple);font-size:var(--sub);gap:4px;justify-content:flex-start;text-align:left}
+.tasks{margin:16px 0;border-top:1px solid #d9e4f6}
+.tasks>div{align-items:flex-start;line-height:1.78;gap:12px;margin-top:13px}
+.tasks>div b{font-size:var(--sub);color:#284780;white-space:nowrap;min-width:4em;margin-top:2px}
+.tasks>div span{flex:1}
+.check{border-radius:11px;background:#fff2e8;padding:13px 15px;line-height:1.72}
+.check strong{margin-bottom:3px}
+.notes{display:block;margin-top:17px;color:var(--ink);font-size:var(--control-size);font-weight:600}
+.notes small,.paper-actions small{font-size:var(--fine);color:var(--muted);font-weight:400}
+.notes small{display:inline-block;margin-left:5px}
+textarea{background:var(--paper);padding:12px;border:1px solid #8498b6;border-radius:11px;font-size:var(--body-size);display:block;width:100%;margin:9px 0 14px;resize:vertical;line-height:1.7;font-weight:400;caret-color:var(--blue)}
+textarea::placeholder{color:#586982;opacity:1}
+.markday,.workbtn,.full{width:100%;min-height:46px;font-size:var(--body-size);border-radius:12px;padding:11px 14px}
+.workbtn{margin-top:18px;color:var(--blue);background:#eff4ff;border-color:#c6d6f2}
+.congrats{font-size:var(--control-size);margin-top:18px}
+.finish{max-width:550px;margin:44px auto 0;display:grid;gap:15px}
+.finish button,.duo button{font-size:var(--question);min-height:54px}
+.foot{color:var(--muted);line-height:1.8;font-size:var(--sub);text-align:center;margin-top:10px}
+
+/* Dialogs, poster preview and notifications */
+.warning{background:#fff2d8;color:#77340b;border-radius:12px;padding:10px;text-align:center;font-size:var(--sub)}
+dialog{
+  width:min(465px,calc(100vw - 28px));border-radius:24px;border:1px solid var(--line);background:var(--paper);color:var(--ink);
+  padding:0;box-shadow:0 20px 100px #1b324738;max-height:90vh;max-height:90dvh;overscroll-behavior:contain;
+}
+dialog::backdrop{background:#2a3d615c;backdrop-filter:blur(7px)}
+dialog[open]{animation:enter .18s ease-out}
+.modal-title{padding:15px 17px 12px 24px;position:sticky;top:0;z-index:2;background:var(--paper);border-bottom:1px solid var(--line)}
+.modal-title h2{font-size:21px}
+.modal-content{padding:22px 24px 24px}
+.modal-content p{line-height:1.8;margin-bottom:18px}
+.option{width:100%;padding:16px;font-size:var(--body-size);min-height:70px;gap:8px;border-radius:14px}
+.option+.option,.full+.full{margin-top:10px}
+.duo,.modes{gap:10px}
+.duo>*{flex:1;padding-inline:7px}
+.saved{border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:15px}
+.pick-saved{display:block;text-align:left;flex:1}
+.pick-saved b{font-size:var(--body-size);flex-wrap:wrap}
+.pick-saved em{font-size:var(--sub);color:var(--blue)}
+.empty{text-align:center;padding:14px 0 10px}
+.empty .ico{color:var(--warm)}
+dialog.wide{width:min(756px,calc(100vw - 28px))}
+.modes{display:grid;grid-template-columns:1fr 1fr;background:#ecf1f9;color:var(--muted);border-radius:14px;padding:4px;margin-bottom:20px}
+.modes button{min-height:42px;font-size:var(--control-size);border-radius:11px}
+.modes button[aria-pressed=true]{color:var(--blue);background:white;font-weight:700;box-shadow:0 2px 8px #334c731c}
+.poster-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center}
+.poster-grid>*{min-width:0}
+.paper{cursor:zoom-in;flex-direction:column;min-width:0;width:100%;border-radius:13px;gap:9px}
+.paper img{display:block;width:100%;border:1px solid var(--line);border-radius:13px;aspect-ratio:3/4;box-shadow:var(--shadow)}
+.paper span{color:var(--blue);font-size:var(--sub);font-weight:600}
+#viewer{width:min(94vw,800px);max-height:95vh;max-height:95dvh;overflow:hidden}
+#viewer::backdrop{background:#53668755}
+#viewer .bare{font:28px/1 Arial,sans-serif}
+#viewer .scale{margin-left:auto;min-width:54px;min-height:44px;color:var(--blue);font-weight:600;font-size:var(--control-size)}
+.viewport{max-height:calc(95vh - 79px);max-height:calc(95dvh - 79px);overflow:auto;overscroll-behavior:contain}
+.viewport:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.viewport img{display:block;width:100%;aspect-ratio:3/4;cursor:zoom-in}
+.enlarged .viewport img{width:min(185%,1080px);cursor:zoom-out}
+.paper-actions small{display:block;line-height:1.75;margin:10px 0 0}
+.paper-actions label{font-size:var(--control-size);font-weight:600}
+.paper-actions .primary{margin-top:20px}
+.paper-actions h3{margin-top:0}
+#message{position:fixed;bottom:40px;left:50%;z-index:5;transform:translate(-50%,12px);pointer-events:none;padding:11px 20px;border-radius:22px;
+  border:1px solid var(--control);background:#fff;color:var(--ink);font-size:var(--control-size);font-weight:600;box-shadow:0 4px 24px #20345c30;
+  opacity:0;max-width:90%;width:max-content;transition:.2s}
+#message.show{opacity:1;transform:translate(-50%,0)}
+#status:not(:empty){padding:0 22px 22px;text-align:center;color:var(--blue);font-size:var(--sub)}
+@media (hover:hover){
+  .choice:hover,.option:hover,.secondary:hover,.my:hover,.workbtn:hover,.fast button:hover,.tags button:hover,.size-button:hover{background-color:#f1f5ff;border-color:#809cd7}
+  .choice:hover,.option:hover{transform:translateY(-1px);box-shadow:0 5px 18px #2b4e930f}
+  .primary:hover{background:#ac3209;box-shadow:0 11px 24px #be421333}
+  .start:hover svg{transform:translateX(4px)}
+  .open:hover,.fast button:first-child:hover{background-color:#ffe4d3;border-color:#e38b5a}
+  .bare:hover,.day-title:hover{background:#244a960a}
+  .find:hover,.swap:hover,.resume:hover,.read:hover,.extra:hover,.search:hover,.text:hover{text-decoration:underline;text-underline-offset:4px}
+  .bare:hover{color:var(--ink)}
+}
+
+
+/* Responsive type and spacing */
+@media(max-width:1040px){
+  #root{padding:0 32px}
+  .home .hero h1{font-size:clamp(44px,5.9vw,61px)}
+  .columns{gap:20px}
+  .week-box,.course,.avoid{padding:19px}
+  .route{padding:28px}
+  .hero-copy>p{max-width:360px}
+  .stats div{gap:11px}
+  .cosmos{right:-4%;width:60%}
+  .actions{gap:10px}
+  .open{padding:8px 12px}
+}
+@media(max-width:950px){
+  .large .columns,.large .route{grid-template-columns:1fr}
+  .large .results{max-width:656px}
+  .large .insight{padding-left:0;border-left:0}
+}
+@media(max-width:820px){
+  #root{padding:0 24px}
+  .columns,.route{grid-template-columns:1fr}
+  .columns{gap:34px}
+  .results,.quiz{max-width:600px}
+  .route{gap:0;background:transparent;padding:0;border:0;box-shadow:none}
+  .route-name{border-radius:21px;padding:26px;background:linear-gradient(119deg,#ffe9d8,#fff9f3 42%,#e7f0ff);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .route .insight{padding:19px 21px;margin-top:15px;border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:17px;background:#fff;box-shadow:var(--shadow)}
+  .fast{justify-content:stretch;margin:15px 0 32px}
+  .fast button{flex:1}
+  .hero-copy>p{font-size:var(--body-size);max-width:320px}
+  .stats div{flex-direction:column;gap:5px}
+  .stats{padding:22px 0}
+  .stats b{font-size:29px}
+  .cosmos{width:61%;right:-4%}
+  .assure .ico{margin-left:10px}
+  .large .assure{font-size:15px;gap:2px}
+}
+@media(max-width:680px){
+  #root{max-width:555px;padding:0 21px;overflow:clip}
+  header{padding-top:calc(22px + env(safe-area-inset-top));gap:5px}
+  .identity{gap:10px}
+  .mark{width:45px;font-size:20px}
+  .brand{font-size:18px}
+  .brand small{font-size:12px;margin-top:4px;letter-spacing:0}
+  .tools{gap:5px}
+  .my i{position:absolute;top:1px;right:4px;box-shadow:0 0 0 2px #fff}
+  .my,.size-button{font-size:14px;min-height:42px;gap:5px}
+  .my{padding:0 10px}
+  .my svg{width:16px}
+  .size-button{padding:0 7px}
+  .size-button>span{display:none}
+  .hero-copy{width:100%}
+  .cosmos{width:min(60%,250px);right:-9%;top:4%;opacity:1;mask-image:radial-gradient(ellipse at 58% 41%,black 37%,transparent 73%)}
+  .home{padding:clamp(82px,12.8svh,128px) 0 36px}
+  .home .hero h1{font-size:clamp(35px,10.35vw,53px);line-height:1.26;letter-spacing:-.045em;margin:23px 0 17px}
+  .speed{font-size:var(--fine);padding:6px 11px;gap:7px}
+  .hero-copy>p{max-width:none;line-height:1.8}
+  .narrow{display:inline}
+  .primary.start{min-width:0;width:100%;min-height:58px;margin-top:31px;font-size:19px}
+  .assure,.resume{font-size:var(--fine);justify-content:center;gap:3px;margin:16px auto 0}
+  .resume{font-size:var(--control-size);gap:7px}
+  .assure .ico{margin-left:12px}
+  .stats{margin-top:clamp(31px,5.8vh,61px);border-radius:19px}
+  .stats div{font-size:var(--fine);gap:7px}
+  .stats b{font-size:25px}
+  .stats small{font-size:var(--fine)}
+  .quiz,.results{margin-top:27px}
+  .quiz-title{padding:29px 0 25px}
+  .quiz-title h1{font-size:clamp(26px,7.3vw,33px);margin:10px 0}
+  .quiz-title p{font-size:var(--control-size)}
+  .choice{font-size:var(--body-size);padding:13px 14px;min-height:78px;gap:12px}
+  .choice b{width:32px;height:34px;border-radius:10px;font-size:var(--control-size)}
+  .choices{gap:11px}
+  .choice svg{width:15px}
+  .results .nav{margin-bottom:20px}
+  .route-name{padding:24px 20px}
+  .route-name h1{font-size:31px}
+  .tags{gap:7px}
+  .tags>*{padding:7px 10px;font-size:var(--fine);min-height:37px}
+  .fast button{font-size:var(--sub);gap:6px;padding:11px 6px}
+  .columns h2{font-size:22px;gap:7px;margin-bottom:17px}
+  .columns h2 em{font-size:var(--sub)}
+  h3{font-size:20px}
+  .course{padding:19px 17px}
+  .open{font-size:var(--sub);padding:8px 11px}
+  .actions{gap:9px;justify-content:space-between}
+  .actions .search svg{display:none}
+  .find{min-width:34px;margin:0}
+  .week-box{padding:15px 12px}
+  .day-title{padding:14px 12px}
+  .day-title b{min-width:32px}
+  .day-body{padding:0 12px 13px}
+  .tasks>div{gap:7px}
+  .finish{margin-top:28px}
+  .modal-title{padding:9px 10px 9px 19px}
+  .modal-title h2{font-size:19px}
+  .modal-content{padding:16px 18px 21px}
+  .poster-grid{display:flex;flex-direction:column;gap:16px}
+  .paper{max-width:min(100%,34vh);margin:auto}
+  .paper-actions{width:100%;text-align:center}
+  .paper-actions p,.paper-actions h3{display:none}
+  .paper-actions label{display:block;text-align:left}
+  .paper-actions textarea{height:82px;margin-bottom:6px}
+  .paper-actions .primary{margin-top:0}
+  .paper-actions label+small{text-align:left;margin:0 0 13px}
+  .modes{margin-bottom:15px}
+  .large .stats div{font-size:15px}
+  .large .cosmos{width:53%;right:-8%}
+  .large .fast{flex-wrap:wrap;gap:9px}
+  .large .fast button{min-width:149px}
+}
+@media(max-width:460px){
+  .large .actions{display:grid;grid-template-columns:1fr 1fr}
+  .large .actions>*:not(.open){border-radius:11px;background:var(--soft)}
+}
+@media(max-width:380px){
+  #root{padding:0 16px}
+  .brand{font-size:16px}
+  .brand small{display:none}
+  .identity{gap:7px}
+  .mark{width:39px;font-size:18px}
+  .mark:after{inset:4px}
+  .my{padding:0 9px}
+  .my svg{display:none}
+  .home{padding-top:75px}
+  .stats{padding:18px 0}
+  .assure,.large .assure{font-size:13px;gap:2px}
+  .assure .ico,.large .assure .ico{margin-left:7px}
+  .assure .ico:first-child{margin-left:0}
+  .large .speed{font-size:14px}
+  .large .stats div{font-size:14px}
+  .course,.avoid{padding:16px}
+  .actions{gap:7px;display:grid;grid-template-columns:1fr 1fr}
+  .actions>*:not(.open){background:var(--soft);border-radius:11px}
+  .actions .search svg{display:block}
+  .open{padding:7px 8px}
+  .route-name h1{font-size:27px}
+  .choice{padding:13px 12px;gap:10px}
+  .fast{gap:8px}
+  .fast button{gap:4px;font-size:14px}
+  .count{gap:3px}
+  .large .count{flex-direction:column;align-items:flex-start}
+  .hero-copy>p{font-size:var(--control-size)}
+  .notes small{margin-left:0}
+  .large .cosmos{right:-11%;top:4%}
+}
+@media(min-width:381px) and (max-width:410px){
+  .brand small{font-size:12px}
+  .my{padding-inline:9px}
+  .identity{gap:8px}
+  .size-button{padding-inline:6px}
+}
+@media(max-width:345px){
+  .large .assure{font-size:13px}
+  .large .stats div{font-size:13px}
+  .large .open svg{display:none}
+  .large .speed{font-size:13px}
+  .large .nav b{font-size:17px}
+  .fast svg:last-child{display:none}
+  .brand{font-size:15px}
+  .tools{gap:2px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+@media(forced-colors:active){
+  .choice,.option,.primary,.my,.size-button,.bare,.day-title{border:1px solid ButtonText}
+  .size-button[aria-pressed=true],.chosen,.modes button[aria-pressed=true]{outline:2px solid Highlight}
+  .meter i,.segments .lit{background:Highlight;forced-color-adjust:none}
+}
+
+</style>
+</head>
+<body>
+<div id="root"></div>
+<dialog id="popup" aria-labelledby="dialogtitle"></dialog>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="modal-title">
+    <h2 id="viewer-title">海报预览</h2>
+    <button class="scale" data-a="scale">放大</button>
+    <button class="bare" data-a="hide-preview" aria-label="关闭大图">×</button>
+  </div>
+  <div class="viewport" tabindex="0" role="region" aria-label="滚动查看海报"><img alt="海报大图"></div>
+</dialog>
+<div id="message" role="status" aria-live="polite"></div>
+<noscript>请在启用 JavaScript 的浏览器中打开 AI 七日课表。</noscript>
+<script>
+const catalogA = {
+  office: {
+    title: 'AI 办公提效线',
+    short: '办公提效',
+    outcome: '一份能反复使用的周报模板',
+    focus: '从三条零散记录开始，每次只改一个要求，让同事读完就知道下一步找谁。',
+    avoid: '先别连接工作邮箱。用虚构记录把格式和核对步骤跑顺，别把公司资料发给外部工具。',
+    courses: [
+      {
+        title: '给 AI 的第一条工作指令', source: '微软 · Copilot',
+        url: 'https://support.microsoft.com/zh-cn/microsoft-365-copilot/get-started-writing-prompts-in-microsoft-365-copilot',
+        chapter: '从「了解近况」读到「编辑」',
+        learn: '区分提问、起草和修改，选出最适合当前任务的一种说法。', minutes: 5
+      },
+      {
+        title: '怎样把模糊要求讲清楚', source: '微软 · Copilot',
+        url: 'https://support.microsoft.com/zh-cn/microsoft-365-copilot/get-better-copilot-responses-with-great-prompting',
+        chapter: '对比开头两条博客写作指令',
+        learn: '补全目标、背景、依据和输出格式，让 AI 知道哪些内容可以用。', minutes: 6
+      },
+      {
+        title: '把零散笔记整理成待办', source: '微软 · OneNote',
+        url: 'https://support.microsoft.com/zh-cn/onenote/welcome-to-copilot-in-onenote',
+        chapter: '读「理解笔记」下的汇总和创建任务列表',
+        learn: '把进展与待办分开，避免把计划中的工作写成已完成。', minutes: 8
+      },
+      {
+        title: '从会议讨论提取下一步', source: '微软 · Teams',
+        url: 'https://support.microsoft.com/zh-cn/teams/copilot/catch-up-on-meetings-with-microsoft-365-copilot-in-teams',
+        chapter: '查看「召开更有效的会议」中的问题示例',
+        learn: '从讨论中找出已定事项、不同意见和还需要回答的问题。', minutes: 8
+      },
+      {
+        title: '把流水账改成一页简报', source: '微软 · Copilot',
+        url: 'https://support.microsoft.com/zh-cn/microsoft-365-copilot/iterate-copilot-output',
+        chapter: '找到「有效的迭代」下的状态更新示例',
+        learn: '沿用原始材料，针对阅读对象调整结构，优先说明需要对方决定的事。', minutes: 10
+      },
+      {
+        title: '核查 AI 摘要里的事实', source: '微软 · Copilot',
+        url: 'https://support.microsoft.com/zh-cn/microsoft-365-copilot/evaluate-copilot-output-for-clarity-accuracy-tone-and-coverage',
+        chapter: '先读「检查准确性」，再读「检查上下文」',
+        learn: '逐项回查数字、日期和前提，标出缺少依据的结论。', minutes: 9
+      },
+      {
+        title: '从长文档中找准依据', source: '微软 · Copilot',
+        url: 'https://support.microsoft.com/zh-cn/microsoft-365-copilot/how-reference-and-document-lengths-affect-copilot-responses',
+        chapter: '读「较长文档的提示」',
+        learn: '将长材料分段处理，给每项结论留下可复查的出处。', minutes: 7
+      },
+      {
+        title: '把好用的摘要做成模板', source: '微软 · Teams',
+        url: 'https://support.microsoft.com/zh-cn/teams/meetings/customize-recap-summaries-in-microsoft-teams',
+        chapter: '查看「自定义摘要模板」中的创建和预览步骤',
+        learn: '提炼每周固定栏目，用新材料预览，发现遗漏后再定稿。', minutes: 10
+      }
+    ],
+    days: [
+      {
+        title: '给三条记录分组',
+        task: '把这三条虚构记录分到「进展、阻碍、下周」三栏。周二交付初稿，图片授权待确认，下周一改版。',
+        more: '请常用 AI 按你的三栏整理一次，圈出与手填版不同的地方。',
+        stretch: '再加一条「客户希望提前，但尚未定日期」，检查它会不会被误写成承诺。',
+        check: '每条各有归属，待确认的事没有混进已完成栏。'
+      },
+      {
+        title: '写一句能复用的要求',
+        task: '给三栏周报写一句指令，带上读者、栏目和字数。把原始记录的位置换成「在这里粘贴」。',
+        more: '用昨天的记录试写，要求每栏最多两条，没信息就写「待补」。',
+        stretch: '把读者从同组同事换成主管，比较两稿最先出现的信息，选出更合适的顺序。',
+        check: '换掉输入记录，指令仍能独立说明要为谁写、怎么写。'
+      },
+      {
+        title: '把待办落到人和时间',
+        task: '将「小林周一改版，图片授权待确认」改成两行，分别写出行动、负责人和期限。缺的信息写「待补」。',
+        more: '请 AI 把两行合进周报，区分下一步和仍需同事确认的事项。',
+        stretch: '增加两条时间不同的修改意见，写出哪条有效、哪条还要回问。',
+        check: '只有改版一行出现小林和周一，授权一行保留未知项。'
+      },
+      {
+        title: '压缩成三句简报',
+        task: '重写前三天的材料，每栏只留一句。让读者最先看到需要他帮忙确认的事。',
+        more: '请 AI 把简报压到 80 字，逐句检查日期和负责人有没有丢。',
+        stretch: '分别做一版适合群聊、一版适合邮件的简报，核查两版承诺的事项一致。',
+        check: '三句话能说清现状、卡点和下步行动。'
+      },
+      {
+        title: '揪出一句没有依据的话',
+        task: '对照原始记录核查「初稿已交付，图片授权也已获批」。删掉无依据的判断，并在旁边写下核查理由。',
+        more: '给全部记录编号，把简报每句话对应到一个编号。',
+        stretch: '加入一条更新记录，比较更新前后的周报，标清发生变化的栏目。',
+        check: '初稿状态保留，图片授权回到待确认，并说明原因。'
+      },
+      {
+        title: '用新材料试跑模板',
+        task: '用同一模板整理「完成 2 次访谈，下周补访」。未说明的阻碍、人员和日期请保留为空或待补。',
+        more: '用一组只有待办、没有进展的记录再试一次，调整空栏目规则。',
+        stretch: '对比手写和模板两种方式的实际耗时，记得把改错时间也算上。',
+        check: '输出没有残留旧项目的信息，也没有推算未知的日期。'
+      },
+      {
+        title: '交付你的周报模板',
+        task: '将可替换的原始记录、三栏要求和一份填写样例放在同一页。页末加一句「发送前核对数字、日期和负责人」。',
+        more: '补一段使用说明，写清哪些敏感材料不能粘贴进去。',
+        stretch: '从空白记录重新走一遍，把仍需解释的地方改成模板内的简短提示。',
+        check: '这一页同时有空模板、填好的示例和发送前的核对提示。'
+      }
+    ]
+  },
+  create: {
+    title: 'AI 内容创作线',
+    short: '内容创作',
+    outcome: '一组能拍成短视频的三格图文',
+    focus: '用同一件日常小事练习选题、构图和剪辑。先让三张图把故事讲明白，再把它拍成短片。',
+    avoid: '本周先放下复杂特效和付费生成工具。用自己拍的照片或手绘草图，就能检验故事是否连贯。',
+    courses: [
+      {
+        title: '用灵感板确定画面基调', source: 'Adobe · Firefly',
+        url: 'https://helpx.adobe.com/cn/firefly/web/create-mood-boards/firefly-boards/create-mood-boards.html',
+        chapter: '查看「收集视觉元素」和画布示例',
+        learn: '选出能代表主题的颜色、光线和主体，集中到一张参考板上。', minutes: 6
+      },
+      {
+        title: '把一句描述变成画面', source: 'Adobe · Firefly',
+        url: 'https://helpx.adobe.com/cn/firefly/web/work-with-images/generate-images/generate-images-from-text-descriptions.html',
+        chapter: '看「纵横比」和「内容类型」的设置示例',
+        learn: '根据图文或竖屏用途选好比例，再描述主体和背景。', minutes: 8
+      },
+      {
+        title: '用远景和特写讲故事', source: 'Adobe · Firefly',
+        url: 'https://helpx.adobe.com/cn/firefly/mobile/work-with-audio-and-video/work-with-video/set-shot-size-and-angle-for-videogeneration.html',
+        chapter: '查找「镜头尺寸」，对比特写、中景和远景',
+        learn: '用远景交代环境，用特写突出观众需要注意的动作。', minutes: 7
+      },
+      {
+        title: '给每个镜头写清动作', source: 'Adobe · Firefly',
+        url: 'https://helpx.adobe.com/cn/firefly/web/work-with-audio-and-video/work-with-video/writing-effective-text-prompts-for-video-generation.html',
+        chapter: '先读「清晰定义动作」，再看「使用相机角度和移动」',
+        learn: '把抽象的感受改写成镜头中能看到的动作和变化。', minutes: 10
+      },
+      {
+        title: '一次只改一个画面细节', source: 'Adobe · Firefly',
+        url: 'https://helpx.adobe.com/cn/firefly/web/work-with-images/edit-images/edit-an-image-using-text.html',
+        chapter: '对比「原始图像」到「第三次编辑」',
+        learn: '拆开背景、物体和光线的修改要求，保留故事主体的一致性。', minutes: 8
+      },
+      {
+        title: '从静态分镜到动态镜头', source: 'Adobe · Firefly',
+        url: 'https://helpx.adobe.com/cn/firefly/web/work-with-audio-and-video/work-with-video/generate-videos-using-text-prompts.html',
+        chapter: '看文字描述与「合成」参考视频的用法',
+        learn: '明确哪些内容保持不变，哪些物体或镜头需要移动。', minutes: 10
+      },
+      {
+        title: '为两段画面设计转场', source: 'Adobe · Firefly',
+        url: 'https://helpx.adobe.com/cn/firefly/web/work-with-audio-and-video/work-with-video/edit-generated-video-using-text-prompts.html',
+        chapter: '比较「原始生成的视频」与添加过渡的示例',
+        learn: '找出前后画面能衔接的动作，避免转场打断叙事。', minutes: 8
+      },
+      {
+        title: '给剪辑写一份清楚的说明', source: 'Adobe · Firefly',
+        url: 'https://helpx.adobe.com/cn/firefly/web/firefly-video-editor/create-quick-cut/writing-effective-text-prompts-for-quick-cut.html',
+        chapter: '读「有效提示风格的示例」和更多示例',
+        learn: '将素材顺序、节奏和需要保留的片段写成可执行的剪辑要求。', minutes: 9
+      }
+    ],
+    days: [
+      {
+        title: '选一件有变化的小事',
+        task: '用「桌面从杂乱到整齐」或自己的小事，写出变化前、关键动作、变化后三句话。每句只说一件事。',
+        more: '请 AI 为同一故事提三个开头，选出最容易用一张图表现的那个。',
+        stretch: '给三句话各配一张自拍照片或草图，圈出必须持续出现的物件。',
+        check: '三句连起来，读者能说出谁做了什么、发生了什么变化。'
+      },
+      {
+        title: '定下一组视觉线索',
+        task: '挑一个贯穿故事的物件，给它定好颜色、位置和光线。画出第一格的大致轮廓。',
+        more: '把三条线索写成一组给 AI 的画面要求，补上画幅和需要留白的位置。',
+        stretch: '试拍明暗两版，保留能看清物件轮廓的那一版，并记下拍摄位置。',
+        check: '根据这张草图和三条线索，明天还能还原同一场景。'
+      },
+      {
+        title: '排好三个镜头',
+        task: '在纸上并排画三格。第一格交代环境，第二格放大动作，第三格回到原来的角度展示结果。',
+        more: '为每格写一句画面描述，包含主体、动作和景别。让 AI 找出描述中无法直接拍到的词。',
+        stretch: '按草图拍摄三张照片，检查前后是否像同一处空间。',
+        check: '遮住文字也看得出起点、转折和结果。'
+      },
+      {
+        title: '给画面补上短句',
+        task: '为每格加一句不超过 12 字的文案，补充动机或结果。试着把「收起线材」改成「开会前终于找到了笔」。',
+        more: '请 AI 分别写口语版和教程版，只留下最适合目标读者的一组。',
+        stretch: '朗读三句并计时，删掉重复画面内容的词，让每句话都能一口气说完。',
+        check: '每句能对应一格，且至少一处补充了画面没说出的信息。'
+      },
+      {
+        title: '检查画面是否接得上',
+        task: '对照第二天的线索检查三格，找一个可能跳变的细节。只改这个细节，保留改前版本。',
+        more: '把要保留和要改变的地方分别写清楚，比较修改前后的视觉重心。',
+        stretch: '固定机位重拍其中一格或重画草图，逐一检查物件、光线和动作方向。',
+        check: '能指出改了哪里，也能说出哪两处特意没有改。'
+      },
+      {
+        title: '让三格动起来',
+        task: '把 15 秒分给三格，例如 4 秒、7 秒、4 秒。写下每次切换时发生的动作，用手滑动三张图试讲一遍。',
+        more: '给每段标明开始和结束画面，写一份剪辑说明，删掉用不上的转场。',
+        stretch: '用手机拍三段自己的素材并按顺序试剪，静音观看一次，检查动作是否连贯。',
+        check: '三段合计 15 秒，两个切换位置都有明确的动作或画面依据。'
+      },
+      {
+        title: '整理一组完整图文',
+        task: '给三格图加上能说清变化的标题，按顺序排好图片和短句，保存为一组图文或一页分镜。',
+        more: '在手机上缩小预览，检查第一眼能否看清主体，必要时缩短标题。',
+        stretch: '再整理一份短片版，比较图文与短片的开头，写下各自最适合的使用场景。',
+        check: '成品含标题、三格画面和对应文案，可以从头看到尾。'
+      }
+    ]
+  },
+  code: {
+    title: 'AI 编程实战线',
+    short: 'AI 编程',
+    outcome: '一个可勾选的学习清单网页',
+    focus: '先让一张清单真正能用。每次只让 AI 改一个地方，亲手点过再继续。',
+    avoid: '先不装复杂框架，也不接登录和云端。只用一个本地网页验证核心操作。',
+    courses: [
+      {
+        title: '动手前画出第一个网页', source: 'MDN',
+        url: 'https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Getting_started/Your_first_website/What_will_your_website_look_like',
+        chapter: '读「第一步：计划」和「绘制草图」',
+        learn: '说清页面服务谁、放什么内容、用户怎么操作。', minutes: 7
+      },
+      {
+        title: '用 HTML 搭出清单骨架', source: 'MDN',
+        url: 'https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Getting_started/Your_first_website/Creating_the_content',
+        chapter: '先看第一个 HTML 文档，再读「列表」',
+        learn: '认出页面里的标题和列表，知道要去哪里改文字。', minutes: 12
+      },
+      {
+        title: '用 CSS 调整字号与留白', source: 'MDN',
+        url: 'https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Getting_started/Your_first_website/Styling_the_content',
+        chapter: '查看「字体和文本」与盒子示意图',
+        learn: '通过字号、行距和边距改善手机上的阅读体验。', minutes: 12
+      },
+      {
+        title: '把开发要求拆给 AI', source: 'GitHub Docs',
+        url: 'https://docs.github.com/zh/copilot/concepts/prompting-and-context/prompt-engineering',
+        chapter: '从「提供示例」读到「避免歧义」',
+        learn: '用明确的例子说明改动范围和预期行为，减少一次改太多造成的返工。', minutes: 9
+      },
+      {
+        title: '用 JavaScript 响应点击', source: 'MDN',
+        url: 'https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Getting_started/Your_first_website/Adding_interactivity',
+        chapter: '在速成课程中查看「函数」和「事件」',
+        learn: '沿着点击、处理和显示结果三个步骤，读懂一段交互代码。', minutes: 15
+      },
+      {
+        title: '找出网页出错的具体步骤', source: 'GitHub Docs',
+        url: 'https://docs.github.com/zh/get-started/learning-to-code/learning-to-debug-with-github-copilot',
+        chapter: '聚焦「调试自己的项目」',
+        learn: '对比实际结果和预期结果，带着能复现问题的步骤向 AI 提问。', minutes: 10
+      },
+      {
+        title: '检查 AI 交付的代码', source: 'GitHub Docs',
+        url: 'https://docs.github.com/zh/copilot/get-started/best-practices',
+        chapter: '读「检查 Copilot 的工作」',
+        learn: '核对原始需求，识别多余改动，在保留结果前亲自运行检查。', minutes: 8
+      },
+      {
+        title: '让 AI 补齐容易漏掉的测试', source: 'GitHub Docs',
+        url: 'https://docs.github.com/zh/copilot/tutorials/write-tests',
+        chapter: '看单元测试和集成测试两节的提问示例',
+        learn: '为单个操作和连续操作分别写出预期结果，修复后再次验证。', minutes: 14
+      }
+    ],
+    days: [
+      {
+        title: '画一张可勾选的清单',
+        task: '写下「今天学什么」和三个任务，每项前画一个方框。标出勾选、取消后分别应该怎样显示。',
+        more: '把草图描述给 AI，让它用自己的话复述功能。删掉账号、联网等多余要求。',
+        stretch: '再画一张手机窄屏版，试着放入一条很长的任务，确定文字换行后方框的位置。',
+        check: '只有三个任务，每项都能独立勾选和取消。'
+      },
+      {
+        title: '打开第一个本地网页',
+        task: '在电脑上请 AI 把草图做成单个 HTML 文件，只用标题、列表和原生复选框，无外部资源。用纯文本编辑器保存为 today.html，在浏览器打开。',
+        more: '找到第一条任务的文字，改成自己的学习目标。保存并刷新，确认页面已变化。',
+        stretch: '为每个方框配上可点击的文字标签，检查点文字和点方框是否都能切换。',
+        check: '浏览器能看见标题和三项任务，勾选第二项不会改变第一项。'
+      },
+      {
+        title: '让手机上也容易点',
+        task: '备份昨天的文件。只让 AI 增加页面样式，把正文字号调到 18 像素，每行至少 44 像素高，然后缩窄浏览器查看。',
+        more: '把一条任务换成长句，检查换行、间距和方框对齐，有问题就只改对应样式。',
+        stretch: '用键盘切换到三个方框，确认焦点清楚可见，按空格也能完成操作。',
+        check: '窄窗口里能看清三条任务，无须左右滚动，方框仍然可用。'
+      },
+      {
+        title: '加一个完成计数',
+        task: '请 AI 在原网页增加「已完成 0/3」，每次勾选或取消都重新数一遍选中的方框。保存后勾两项，再取消一项。',
+        more: '请 AI 指出负责监听操作、统计数量和更新文字的三处代码，逐一对照。',
+        stretch: '增加第四个任务，让总数从任务列表中读取，检查分母能否自动变成 4。',
+        check: '从空清单开始，依次操作后完成数是 1、2、1。'
+      },
+      {
+        title: '补上全部重置',
+        task: '为清单增加「全部重置」按钮。点下后取消所有勾选，完成数同时归零。先勾一项再试。',
+        more: '连续点两次重置，再勾最后一项，核对数字。若不符，记录操作顺序交给 AI 排查。',
+        stretch: '把重置和手动勾选都改为调用同一段统计逻辑，重跑昨天的三步检查。',
+        check: '重置后没有勾选项，计数为零，任务文字仍在。'
+      },
+      {
+        title: '试三个容易出错的操作',
+        task: '测试全部勾选、反复切换同一项、清空后重新勾选。每次都写下预期和实际数字。',
+        more: '若有差异，把最短复现步骤交给 AI 修复。若都通过，再测快速连续点击。',
+        stretch: '让 AI 生成三条可以重复执行的检查，并与手工记录比较，保留不一致的地方。',
+        check: '至少三组操作各有实际记录，出错时能说出发生在哪一步。'
+      },
+      {
+        title: '留下一份能演示的网页',
+        task: '保留通过测试的网页，在新窗口演示勾选、计数、重置。写一句说明，交代刷新页面后会发生什么。',
+        more: '截取全空和完成两项的页面，整理成一页用法说明。',
+        stretch: '复盘一次最有用的修改，记录当时给 AI 的要求、实际改动和验证过程。',
+        check: '打开保存的文件就能完成演示，说明与实际刷新结果一致。'
+      }
+    ]
+  }
+};
+
+</script>
+<script>
+const catalogB = {
+  agent: {
+    title: 'AI 智能体实战线',
+    short: '智能体与自动化',
+    outcome: '一套能识别缺失信息的会议待办流程',
+    focus: '把一段会议记录变成待办草稿。先跑通一次，再看它能否发现漏写的负责人和日期。',
+    avoid: '先放下多平台接入和自动发送。用虚构记录把漏项、冲突和重复处理清楚，再让助手代办。',
+    courses: [
+      {
+        title: '智能体能替你做哪些事',
+        source: '微软 AI 智能体入门',
+        url: 'https://microsoft.github.io/ai-agents-for-beginners/translations/zh-CN/01-intro-to-ai-agents/',
+        chapter: '读“什么是 AI 智能体”中的旅行助手例子。',
+        learn: '分清生成一段建议和调用工具执行操作的区别。',
+        minutes: 6
+      },
+      {
+        title: '怎样让智能体在合适时机出现',
+        source: '微软 AI 智能体入门',
+        url: 'https://microsoft.github.io/ai-agents-for-beginners/translations/zh-CN/03-agentic-design-patterns/',
+        chapter: '在“智能体设计原则”中读空间和时间两节。',
+        learn: '判断哪些步骤适合在后台处理，哪些需要打断用户确认。',
+        minutes: 8
+      },
+      {
+        title: '把一句需求拆成可执行的步骤',
+        source: '微软 AI 智能体入门',
+        url: 'https://microsoft.github.io/ai-agents-for-beginners/translations/zh-CN/07-planning-design/',
+        chapter: '从“定义总体目标并拆解任务”读到第一段代码前。',
+        learn: '为每一步约定输入和产出，让下一步拿到能直接用的结果。',
+        minutes: 8
+      },
+      {
+        title: '给智能体接入一件工具',
+        source: '微软 AI 智能体入门',
+        url: 'https://microsoft.github.io/ai-agents-for-beginners/translations/zh-CN/04-tool-use/',
+        chapter: '从工具使用场景读到“函数/工具调用”开头。',
+        learn: '描述工具用途、必填参数和返回值，再判断何时可以调用。',
+        minutes: 12
+      },
+      {
+        title: '为助手写清规则与权限',
+        source: '微软 AI 智能体入门',
+        url: 'https://microsoft.github.io/ai-agents-for-beginners/translations/zh-CN/06-building-trustworthy-agents/',
+        chapter: '读“构建系统消息框架”中的角色、目标与职责示例。',
+        learn: '让助手知道何时可以继续，何时应当停下来请人核对。',
+        minutes: 12
+      },
+      {
+        title: '检索不到依据时如何处理',
+        source: '微软 AI 智能体入门',
+        url: 'https://microsoft.github.io/ai-agents-for-beginners/translations/zh-CN/05-agentic-rag/',
+        chapter: '先看“学习目标”里的失败处理，再查找“重新查询”。',
+        learn: '为查不到资料的情况安排补查、停止和人工确认的顺序。',
+        minutes: 15
+      },
+      {
+        title: '一个助手还是多个助手',
+        source: '微软 AI 智能体入门',
+        url: 'https://microsoft.github.io/ai-agents-for-beginners/translations/zh-CN/08-multi-agent/',
+        chapter: '读“适用多智能体的场景”和后面的旅行社例子。',
+        learn: '判断哪些工作值得拆给多个助手，并约定交接时要保留的信息。',
+        minutes: 10
+      },
+      {
+        title: '追踪一次失败的智能体任务',
+        source: '微软 AI 智能体入门',
+        url: 'https://microsoft.github.io/ai-agents-for-beginners/translations/zh-CN/10-ai-agents-production/',
+        chapter: '从“跟踪记录与跨度”读到调试与延迟的例子。',
+        learn: '顺着每一步的记录，找出漏项、重复执行或耗时过长的位置。',
+        minutes: 15
+      }
+    ],
+    days: [
+      {
+        title: '定好一条待办的格式',
+        task: '把“周五之前小周交海报，预算稍后再议”拆成一条待办和一条待确认事项。',
+        more: '给每行补上事项、负责人、日期和原句，缺失内容写“待确认”。',
+        stretch: '另写三段虚构会议记录，用同一格式整理，挑出最难判断的一行。',
+        check: '海报有负责人和期限，预算没有被擅自指派。'
+      },
+      {
+        title: '画出处理顺序',
+        task: '把摘出事项、检查缺项、生成草稿连成三步，每一步写下产出。',
+        more: '加一条分支，写清缺少负责人时要问的问题。',
+        stretch: '按流程重做第一天的例子，记下每步拿到了什么、传出了什么。',
+        check: '沿着箭头能从原文走到草稿，途中有一次缺项检查。'
+      },
+      {
+        title: '模拟一次工具调用',
+        task: '在纸上模拟“新建待办”工具。用海报这条记录写出传入内容和返回的草稿编号。',
+        more: '列出必填项，再用预算那一行试一次，写明为什么要暂停。',
+        stretch: '在熟悉的表格里模拟成功、缺项和重复三种返回结果，全程只存草稿。',
+        check: '能从模拟编号找到对应事项，记录清楚标注为模拟。'
+      },
+      {
+        title: '处理相互矛盾的日期',
+        task: '在原文后加一句“小周说海报是周四交”。让助手列出两个日期并追问，或手工模拟回答。',
+        more: '写一条澄清问题，再补入“以周四为准”，检查草稿怎样更新。',
+        stretch: '再试负责人冲突和临时取消两种情况，分别记录正确处理方法。',
+        check: '得到确认之前保留了两个说法，没有擅自选日期。'
+      },
+      {
+        title: '拦住重复待办',
+        task: '连续处理两次同一条海报记录，写下第二次怎样识别已有草稿。',
+        more: '换一段相近但属于不同会议的内容，避免只凭标题判重。',
+        stretch: '比较按会议编号和按原句识别的结果，保留一次误判来改规则。',
+        check: '重复处理同一条记录后，只保留一份有效草稿。'
+      },
+      {
+        title: '定位一次失败',
+        task: '挑一条缺少日期的记录，逐步写下预期与实际处理结果，找出第一处差异。',
+        more: '再试一条信息完整和一条有冲突的记录，统计三次检查通过几次。',
+        stretch: '只改一条规则，再跑相同的三条记录，对比改动前后。',
+        check: '保留了输入、预期、实际三项记录，能说清是否符合预期。'
+      },
+      {
+        title: '演示完整流程',
+        task: '把原文、处理顺序、待办草稿和一次追问排在一页，并注明哪些步骤是手工模拟。',
+        more: '配上两次检查结果，解释为什么仍要由人确认。',
+        stretch: '换一份没用过的虚构记录独立演示，再记下最值得自动化的一步。',
+        check: '一页中既有正确生成的草稿，也能看到一次主动停下的原因。'
+      }
+    ]
+  },
+  theory: {
+    title: 'LLM 原理探索线',
+    short: '大模型原理',
+    outcome: '一张讲清大模型怎样续写的图解',
+    focus: '用同一句话追踪文本切分、上下文和下一步预测。最后让没学过模型的人也能顺着图讲一遍。',
+    avoid: '先别急着训练模型或背参数量。拿一个短句走完预测过程，标出哪些是示意、哪些有依据。',
+    courses: [
+      {
+        title: '语言模型怎样猜下一个词元',
+        source: 'Google 机器学习速成课',
+        url: 'https://developers.google.com/machine-learning/crash-course/llm?hl=zh-cn',
+        chapter: '从“什么是语言模型”读到下雨天的填空概率表。',
+        learn: '理解词元是什么，为什么同一个开头可能有不同的续写。',
+        minutes: 8
+      },
+      {
+        title: '从一句话到一串数字',
+        source: 'Hugging Face',
+        url: 'https://huggingface.co/learn/llm-course/zh-CN/chapter2/4',
+        chapter: '看 Tokenizers 开头和按单词切分的第一个例子。',
+        learn: '用一个小词表演示文本怎样切分、查表并转成编号。',
+        minutes: 8
+      },
+      {
+        title: '词义在向量空间里有多近',
+        source: 'Google 机器学习速成课',
+        url: 'https://developers.google.com/machine-learning/crash-course/embeddings/embedding-space?hl=zh-cn',
+        chapter: '看开头的空间示例，再读“静态嵌入”。',
+        learn: '用点与点的距离解释相似性，并发现一个词有多种意思时的局限。',
+        minutes: 10
+      },
+      {
+        title: '读懂 Transformer 结构图',
+        source: 'Google 机器学习速成课',
+        url: 'https://developers.google.com/machine-learning/crash-course/llm/transformers?hl=zh-cn',
+        chapter: '在“什么是 Transformer”里对照图 1 和图 2。',
+        learn: '从翻译示例看编码器和解码器的分工，认识只有解码器的架构。',
+        minutes: 12
+      },
+      {
+        title: '解码器怎样逐步生成文本',
+        source: 'Hugging Face',
+        url: 'https://huggingface.co/learn/llm-course/zh-CN/chapter1/6',
+        chapter: '读“解码器”模型正文开头至代表模型列表前。',
+        learn: '解释预测下一个词元时为什么只能使用已经出现的内容。',
+        minutes: 6
+      },
+      {
+        title: '生成、翻译与摘要有何不同',
+        source: 'Hugging Face',
+        url: 'https://huggingface.co/learn/llm-course/zh-CN/chapter1/7',
+        chapter: '读“编码器-解码器模型”开头的 T5 例子和适用任务。',
+        learn: '对照输入端和生成端分别能看到的信息，解释序列到序列任务。',
+        minutes: 8
+      },
+      {
+        title: '手算一轮 BPE 分词',
+        source: 'Hugging Face',
+        url: 'https://huggingface.co/learn/llm-course/zh-CN/chapter6/5',
+        chapter: '在“BPE 训练”里跟着五个词的例子做第一轮合并。',
+        learn: '从相邻符号的频次推导合并规则，理解子词表如何形成。',
+        minutes: 15
+      },
+      {
+        title: '提示、微调与蒸馏怎么选',
+        source: 'Google 机器学习速成课',
+        url: 'https://developers.google.com/machine-learning/crash-course/llm/tuning?hl=zh-cn',
+        chapter: '对照“微调”和“蒸馏”两节，再看提示工程部分。',
+        learn: '区分调整输入、针对任务继续训练和让小模型学习大模型的做法。',
+        minutes: 15
+      }
+    ],
+    days: [
+      {
+        title: '给一句话列出三种续写',
+        task: '给“外面下雨了，我带上”写三个不同的结尾，圈出感觉最自然的一个。',
+        more: '在句首加上“我要拍雨景”，重排三个结尾，写下改变选择的原因。',
+        stretch: '自己编一张总和为 100% 的候选概率表，明确标注“手工示意”。',
+        check: '同一开头有三个合理结尾，能指出偏爱其中一个的原因。'
+      },
+      {
+        title: '把短句变成编号',
+        task: '把“雨天又下雨”逐字分开，为每个不同的字编一个号，注明这是自制词表。',
+        more: '用编号还原原句，再试把“雨天”合成一个单位，比较两串编号的长度。',
+        stretch: '在另一句话里找出重复出现的相邻字符，试着合并一次，再还原原句。',
+        check: '两个“雨”对应相同编号，拿着词表可以还原完整原句。'
+      },
+      {
+        title: '画出词义的远近',
+        task: '把“雨伞、雨衣、铅笔”画成三个点，让用途相似的两个点更近，注明这是类比。',
+        more: '加上“遮阳帽”，分别按用途和材质画两版，比较邻近的词。',
+        stretch: '给“苹果”补上水果和电脑两种上下文，解释只画一个固定点会漏掉什么。',
+        check: '图上标了相似标准，并说明位置是手绘示意。'
+      },
+      {
+        title: '找出改变预测的线索',
+        task: '给“带上雨伞”和“带上相机”各写一句前文，用箭头标出影响选择的词。',
+        more: '只替换一个线索，重新判断哪个结尾更自然。',
+        stretch: '区分你能观察到的文本变化和无法从答案直接读出的模型内部权重。',
+        check: '两句前文各有一处线索，箭头标明的是自己的推测。'
+      },
+      {
+        title: '推演两轮生成',
+        task: '用自制词表模拟续写。先接一个词元，再把它加回原句，写出第二轮候选。',
+        more: '改选第一轮的另一个候选，画出两条不同路径。',
+        stretch: '给两轮各做一张示意概率表，比较每次选最高概率和随机抽取的区别。',
+        check: '第二轮的输入里包含第一轮新选出的词元。'
+      },
+      {
+        title: '识别流畅但无依据的回答',
+        task: '检查“外面下雨了，所以今天是周五”。圈出原文能支持的内容，划掉无依据的判断。',
+        more: '再写两个读起来顺畅但缺少证据的句子，各补一个核实问题。',
+        stretch: '把同一组材料改成续写和摘要两种题，比较允许添加信息的范围。',
+        check: '能解释为什么只凭下雨这件事推不出星期几。'
+      },
+      {
+        title: '拼成一张生成过程图',
+        task: '把短句、词元编号、上下文线索、候选和下一轮输入连成图，给手工示意加标记。',
+        more: '对着图讲一遍，最后用“周五”反例说明流畅和可靠的区别。',
+        stretch: '换一句新开头重走流程，标出哪些步骤会随词表或模型架构变化。',
+        check: '从图上能看出一个新词元怎样进入下一轮，示意数据均已标明。'
+      }
+    ]
+  },
+  career: {
+    title: 'AI 职业升级线',
+    short: '职业升级',
+    outcome: '一页可演示的岗位与作品证据对照表',
+    focus: '让助手逐项匹配岗位要求和项目原文。用一次正确匹配、一次证据不足，讲清你怎样检查 AI 的判断。',
+    avoid: '先别堆满工具名称和证书。只挑一份作品，分清自己的贡献、助手的工作和仍待补充的证据。',
+    courses: [
+      {
+        title: '从岗位要求倒推该展示的作品',
+        source: 'GitHub 文档',
+        url: 'https://docs.github.com/zh/account-and-profile/tutorials/using-your-github-profile-to-enhance-your-resume',
+        chapter: '读步骤 3“展示最佳项目”和步骤 4 开头。',
+        learn: '选一个与目标职位相关的项目，明确读者最需要看到的证据。',
+        minutes: 6
+      },
+      {
+        title: '写一份看得懂的作品说明',
+        source: 'GitHub 文档',
+        url: 'https://docs.github.com/zh/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes',
+        chapter: '在“关于自述文件”中找出介绍项目时要回答的问题。',
+        learn: '在一页内说明项目做什么、有什么用，以及别人如何查看结果。',
+        minutes: 6
+      },
+      {
+        title: '把能力与依据排成对照表',
+        source: 'GitHub 文档',
+        url: 'https://docs.github.com/zh/get-started/writing-on-github/working-with-advanced-formatting/organizing-information-with-tables',
+        chapter: '看“创建表”的示例，再看如何在单元格中加入链接。',
+        learn: '用固定列名组织要求、证据与结论，方便读者逐行核对。',
+        minutes: 6
+      },
+      {
+        title: '让 AI 按原文提取证据',
+        source: 'Microsoft Learn',
+        url: 'https://learn.microsoft.com/zh-cn/azure/foundry/openai/concepts/prompt-engineering',
+        chapter: '在“提示组件”里对读“说明”“主要内容”和“例子”。',
+        learn: '把指令、原始材料和示例分开写，减少助手把示例当作真实经历的机会。',
+        minutes: 10
+      },
+      {
+        title: '让作品证据可以回查',
+        source: 'GitHub 文档',
+        url: 'https://docs.github.com/zh/get-started/writing-on-github/working-with-advanced-formatting/creating-a-permanent-link-to-a-code-snippet',
+        chapter: '对照“链接到代码”和“链接到 Markdown”的示例。',
+        learn: '用固定版本和行号定位依据。没有仓库时可在本地样例上标注编号。',
+        minutes: 8
+      },
+      {
+        title: '画出证据匹配助手的流程',
+        source: 'GitHub 文档',
+        url: 'https://docs.github.com/zh/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams',
+        chapter: '看“创建 Mermaid 图表”中的首个流程图示例。',
+        learn: '用一个分支把找到依据和需要追问两种处理方式画清楚。',
+        minutes: 8
+      },
+      {
+        title: '评估回答是否真的有依据',
+        source: 'Microsoft Learn',
+        url: 'https://learn.microsoft.com/zh-cn/azure/foundry/concepts/evaluation-evaluators/rag-evaluators',
+        chapter: '只读“系统评估”和“进程评估”，跳过配置与代码。',
+        learn: '分开检查是否找对材料、回答是否有据、要求是否有遗漏。',
+        minutes: 12
+      },
+      {
+        title: '为 AI 助手设计验收案例',
+        source: 'Microsoft Learn',
+        url: 'https://learn.microsoft.com/zh-cn/azure/foundry/concepts/evaluation-evaluators/agent-evaluators',
+        chapter: '从评估器表格中找出任务完成、任务遵循和工具选择三项。',
+        learn: '把最终结果和执行步骤分开评分，找出看似答对却用错依据的案例。',
+        minutes: 12
+      }
+    ],
+    days: [
+      {
+        title: '做出两行证据对照',
+        task: '虚构岗位要求设计测试、分析留存。项目原文只有“为问答助手写了 12 条测试用例”。分两行写下依据和判断。',
+        more: '让对话助手只按这段原文重做，或手工模拟。逐行圈出结论对应的原句。',
+        stretch: '换一段虚构记录再试，把有依据和证据不足的情况分别保存。',
+        check: '测试设计有依据，留存分析标为“待补”，没有断言候选人不会。'
+      },
+      {
+        title: '固定助手的输出格式',
+        task: '写下“岗位要求、项目原句、判断”三列，再写一条规则，找不到原句时必须标为待补。',
+        more: '给助手一条有依据和一条无依据的示例，标清示例不可当成项目经历。',
+        stretch: '换一组虚构岗位和材料检查格式，补上遗漏的列。',
+        check: '输出有三列，缺少证据时也保留对应的岗位要求。'
+      },
+      {
+        title: '给每条证据标出处',
+        task: '把项目记录“写了用例”“整理了反馈”“尚未上线”分别标为 01、02、03，给测试设计那一行标出编号。',
+        more: '模拟查找工具，写清输入的能力、返回的编号和对应原句。',
+        stretch: '再加一条看似相关的干扰记录，检查助手能否找到更直接的证据。',
+        check: '从测试设计那一行能回到 01 的原句。'
+      },
+      {
+        title: '分清参与和负责',
+        task: '岗位要求“独立负责上线”。记录仅写“参与上线讨论”。写出助手应该给的判断和一个追问。',
+        more: '再比较“做了原型”和“已有真实用户”两种表述，指出还缺什么材料。',
+        stretch: '用两组相似用词测试助手，保留误判或最容易误判的例子。',
+        check: '没有把参与讨论升级成独立负责，追问能指向缺失的职责证据。'
+      },
+      {
+        title: '让证据不足时停下来',
+        task: '画出“找原句 → 核对职责 → 有依据或待补”两条路径，给待补分支加一句追问。',
+        more: '把这条规则交给助手或手工演练，重做昨天的例子，记录前后差异。',
+        stretch: '加一个来源互相冲突的例子，检查能否保留两条原文并请求核对。',
+        check: '图里有一条明确的待补路径，追问没有预设项目已经成功。'
+      },
+      {
+        title: '做三次独立检查',
+        task: '用“写了用例”“只聊过上线”“没有留存记录”分别测试对应要求，列出预期与实际判断。',
+        more: '分别统计找对原文和结论正确的次数，区分查找错误与判断错误。',
+        stretch: '换一条全新材料复测，保留失败样例并注明是否为手工模拟。',
+        check: '三条测试都能看到预期和实际结果，没跑过的项目没有算作通过。'
+      },
+      {
+        title: '做一页面试展示',
+        task: '将目标、两行证据表和一次待补判断排成一页，注明虚构材料、自己做的部分和助手参与的部分。',
+        more: '加入昨天的实际检查结果，用三句话说清为何保留待补这一项。',
+        stretch: '用新岗位要求演示一次，录下自己的讲解，删去没有材料支持的成效描述。',
+        check: '能展示一次正确匹配和一次证据不足，别人能分辨模拟与实际运行。'
+      }
+    ]
+  }
+};
+
+</script>
+<script>
+'use strict';
+const paths = {...catalogA, ...catalogB};
+const levels = ['AI 入门者','AI 工具使用者','工作流探索者','AI 应用开发者','Agent 工程实践者'];
+const directions = ['office','create','code','agent','theory','career'];
+const durations = [10,30,60];
+const durationText = i => '每天 ' + durations[i] + ' 分钟' + (i===2 ? '+' : '');
+const phases = ['现在学','接着学','以后学'];
+const steps = [
+  {tag:'看基础',question:'你现在对 AI 的掌握程度？',hint:'按真实情况选择，没有高低优劣。',options:[
+    ['刚开始，只用过聊天问答','想先弄清 AI 能帮我做什么'],
+    ['会用多种 AI 工具','能完成日常任务，还没有固定方法'],
+    ['会写提示词，接触过工作流','想把零散步骤串起来，实现自动化'],
+    ['会写代码或调用 API','想做出完整的 AI 产品'],
+    ['已经做过 Agent、RAG 或 AI 应用','想提升系统设计与迭代能力']
+  ]},
+  {tag:'定目标',question:'你最想用 AI 完成什么？',hint:'只选眼下最重要的一件事，路线会更清晰。',options:[
+    ['提高工作效率，马上用起来','适合办公、研究与日常流程'],
+    ['做内容、图片或 AI 视频','做出能发布的作品'],
+    ['学 AI 编程，做出自己的产品','从想法走到可运行的应用'],
+    ['搭建 Agent 和自动化工作流','让 AI 主动完成多步任务'],
+    ['真正理解 LLM 与模型原理','弄懂大模型为什么有效'],
+    ['为转行、求职或职业升级做准备','用作品证明自己的能力']
+  ]},
+  {tag:'定节奏',question:'你每天能稳定学习多久？',hint:'选一个能坚持一周的节奏，之后可以随时调整。',options:[
+    ['10 分钟，先保持连续','利用碎片时间做一个小练习'],
+    ['30 分钟，可以系统学习','边学边练，留下一份成果'],
+    ['60 分钟以上，想快速进阶','适合密集学习和项目实战']
+  ]}
+];
+const advice = ['从一个熟悉的小任务开始，先跑通一遍。','把常做的事拆成几步，留下一套能复用的方法。','把零散步骤串成流程，拿第二个例子试一遍。','先做出能演示的版本，再用失败用例改进。','跳过重复入门内容，用对照测试找出薄弱环节。'];
+// Rows follow the five experience levels. Each triple covers days 1–2, 3–4 and 5–7.
+// Keep existing catalogue indices stable so saved plans and swaps survive new releases.
+const sequences = {
+  office: [[0,2,5],[1,3,5],[2,4,7],[1,4,6],[6,5,7]],
+  create: [[0,2,4],[1,2,5],[1,3,6],[3,5,7],[4,6,7]],
+  code:   [[0,2,4],[1,4,5],[3,4,6],[3,5,7],[6,4,7]],
+  agent:  [[0,3,4],[1,3,5],[2,3,7],[2,4,7],[6,5,7]],
+  theory: [[0,2,4],[1,2,4],[1,3,5],[6,3,7],[6,3,4]],
+  career: [[0,2,1],[2,4,5],[3,4,6],[3,6,7],[5,6,7]]
+};
+// A short optional reference bridges a specific gap without changing the main sequence.
+const references = {
+  office: {1:1,2:2,4:5,6:7},
+  create: {1:0,2:2,4:4,5:6},
+  code:   {1:1,2:2,3:4,4:4,5:7},
+  agent:  {1:2,2:3,3:4,5:7},
+  theory: {0:0,1:1,2:2,4:4,6:3},
+  career: {0:2,2:4,4:5,5:6,6:1}
+};
+function selectLessons(level,route){
+  return sequences[route][level].slice();
+}
+function buildPlan(answers){
+  const [level,goal,pace]=answers, route=directions[goal];
+  return {id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),
+    created:Date.now(),level,route,pace,lessons:selectLessons(level,route),
+    done:Array(7).fill(false),notes:Array(7).fill(''),summary:''};
+}
+function validPlan(p){
+  const vector=(a,n,test)=>Array.isArray(a)&&a.length===n&&Array.from(a).every(test);
+  return !!p&&typeof p.id==='string'&&/^[a-z0-9]{1,32}$/.test(p.id)&&directions.includes(p.route)
+    &&Number.isSafeInteger(p.created)&&p.created>0&&p.created<=8640000000000000
+    &&Number.isInteger(p.level)&&!!levels[p.level]
+    &&Number.isInteger(p.pace)&&!!durations[p.pace]
+    &&vector(p.lessons,3,x=>Number.isInteger(x)&&!!paths[p.route].courses[x])&&new Set(p.lessons).size===3
+    &&vector(p.done,7,x=>typeof x==='boolean')&&vector(p.notes,7,x=>typeof x==='string'&&x.length<=2000)
+    &&typeof p.summary==='string'&&p.summary.length<=80;
+}
+function detail(p){
+  const path=paths[p.route];
+  const courses=p.lessons.map(i=>path.courses[i]);
+  return {...path, courses, level:levels[p.level],time:durationText(p.pace),completed:p.done.filter(Boolean).length,
+    summary:p.summary,days:path.days.map((d,i)=>{
+      const lesson=Math.min(2,Math.floor(i/2));
+      const extra=path.courses[references[p.route][i]];
+      const supplement=extra && extra!==courses[lesson] ? extra : null;
+      return {...d,done:p.done[i],note:p.notes[i],lesson,supplement,
+        actions:[d.task,d.more,d.stretch].slice(0,p.pace+1)};
+    })};
+}
+
+</script>
+<script>
+function drawPoster(canvas, model) {
+  canvas.width = 1080;
+  canvas.height = 1440;
+  const ctx = canvas.getContext('2d');
+  const ink = '#152441', soft = '#324360', dim = '#4f607b';
+  const orange = '#ae3c12', blue = '#2756b8', violet = '#6941b8';
+  const colors = [orange, blue, violet];
+  const rails = ['#ec693a', '#4976e5', '#8862db'];
+  const family = 'Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif';
+  const clean = value => String(value == null ? '' : value).replace(/\s+/g, ' ').trim();
+  const days = Array.from({ length: 7 }, (_, i) => (model.days || [])[i] || {});
+  const completed = Math.min(7, Math.max(0, Math.round(Number(model.completed) || 0)));
+  const work = model.mode === 'work';
+  const outcome = clean(model.outcome), title = clean(model.title);
+  const levelTime = [model.level, model.time].map(clean).filter(Boolean).join('  ·  ');
+  const measure = s => ctx.measureText(s).width;
+  const font = (size, weight) => { ctx.font = weight + ' ' + size + 'px ' + family; };
+  ctx.textBaseline = 'middle';
+
+  function shorten(s, width) {
+    if (measure(s) <= width) return s;
+    const chars = Array.from(s);
+    let lo = 0, hi = chars.length;
+    while (lo < hi) {
+      const mid = Math.ceil((lo + hi) / 2);
+      if (measure(chars.slice(0, mid).join('') + '…') <= width) lo = mid;
+      else hi = mid - 1;
+    }
+    return chars.slice(0, lo).join('').trimEnd() + '…';
+  }
+
+  function line(value, x, y, width, size, color, weight = 400, min = size, align = 'left') {
+    const s = clean(value);
+    font(size, weight);
+    if (measure(s) > width) font(Math.max(min, Math.floor(size * width / measure(s))), weight);
+    ctx.fillStyle = color;
+    ctx.textAlign = align;
+    ctx.fillText(shorten(s, width), x, y);
+  }
+
+  // Wrap at a word or CJK character boundary, keeping closing punctuation off the next line.
+  function paragraph(value, x, y, width, size, min, leading, limit, color, weight = 400) {
+    const s = clean(value);
+    let rows;
+    for (; size >= min; size--) {
+      font(size, weight);
+      rows = [];
+      let row = '';
+      for (const token of s.match(/[A-Za-z0-9_]+|./gu) || []) {
+        const parts = measure(token) > width ? Array.from(token) : [token];
+        for (const part of parts) {
+          if (row && measure(row + part) > width) {
+            let carry = '';
+            if (/^[，。！？、：；）】》”.,!?]/u.test(part)) {
+              const chars = Array.from(row);
+              carry = chars.pop();
+              row = chars.join('');
+            }
+            rows.push(row.trim());
+            row = carry;
+          }
+          row = (row + part).trimStart();
+        }
+      }
+      if (row) rows.push(row);
+      if (rows.length <= limit) break;
+    }
+    if (rows.length > limit) rows[limit - 1] = rows.slice(limit - 1).join(' ');
+    ctx.fillStyle = color;
+    ctx.textAlign = 'left';
+    rows.slice(0, limit).forEach((row, i) => ctx.fillText(shorten(row, width), x, y + i * leading));
+  }
+
+  function box(x, y, w, h, fill, r = 0) {
+    ctx.fillStyle = fill;
+    if (!r) return ctx.fillRect(x, y, w, h);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.fill();
+  }
+
+  function glow(x, y, radius, rgb, opacity) {
+    const light = ctx.createRadialGradient(x, y, 0, x, y, radius);
+    light.addColorStop(0, 'rgba(' + rgb + ',' + opacity + ')');
+    light.addColorStop(1, 'rgba(' + rgb + ',0)');
+    box(0, 0, 1080, 1440, light);
+  }
+
+  function progress(y, inset) {
+    line('已完成 ' + completed + ' / 7 天', inset, y, 245, 30, ink, 700);
+    const barWidth = (1080 - inset * 2 - 252 - 6 * 10) / 7;
+    days.forEach((day, i) => {
+      const done = day.done == null ? i < completed : day.done;
+      box(inset + 252 + i * (barWidth + 10), y - 7, barWidth, 14, done ? '#d95424' : '#cbd6e9', 7);
+    });
+  }
+
+  function card(y, height, fill = '#fff') {
+    ctx.save();
+    ctx.shadowColor = 'rgba(36,64,108,.08)';
+    ctx.shadowBlur = 28;
+    ctx.shadowOffsetY = 9;
+    box(64, y, 952, height, fill, 32);
+    ctx.restore();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#dce4f0';
+    ctx.stroke();
+  }
+
+  // Draw the orbit in two passes so the near side crosses the planet.
+  function planet() {
+    const circle = (x, y, radius, fill) => {
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.fillStyle = fill;
+      ctx.fill();
+    };
+    const glint = (x, y, r, fill) => {
+      ctx.beginPath();
+      ctx.moveTo(x, y - r);
+      ctx.quadraticCurveTo(x, y, x + r * .8, y);
+      ctx.quadraticCurveTo(x, y, x, y + r);
+      ctx.quadraticCurveTo(x, y, x - r * .8, y);
+      ctx.quadraticCurveTo(x, y, x, y - r);
+      ctx.fillStyle = fill;
+      ctx.fill();
+    };
+    ctx.save();
+    ctx.translate(work ? 875 : 844, work ? 120 : 181);
+    if (work) ctx.scale(.76, .76);
+    const ring = ctx.createLinearGradient(-180, 0, 180, 0);
+    ring.addColorStop(0, '#ed8050');
+    ring.addColorStop(.47, '#f9c497');
+    ring.addColorStop(1, '#5484df');
+    const arc = (rx, ry, start, end, stroke, width) => {
+      ctx.beginPath();
+      ctx.ellipse(0, 0, rx, ry, -.41, start, end);
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = width;
+      ctx.stroke();
+    };
+    arc(217, 70, 0, 2 * Math.PI, 'rgba(83,124,192,.28)', 1.6);
+    arc(178, 48, Math.PI, 2 * Math.PI, ring, 6);
+    const sphere = ctx.createRadialGradient(-40, -54, 5, 10, 8, 110);
+    sphere.addColorStop(0, '#fffef6');
+    sphere.addColorStop(.29, '#ffe2bc');
+    sphere.addColorStop(.54, '#ffb495');
+    sphere.addColorStop(.78, '#c1b1eb');
+    sphere.addColorStop(1, '#719be9');
+    circle(0, 0, 99, sphere);
+    arc(178, 48, 0, Math.PI, '#fffcf1', 12);
+    arc(178, 48, 0, Math.PI, ring, 6);
+    arc(166, 41, 0, Math.PI, '#ffffffc9', 2);
+    circle(-163, 18, 9, '#ec693a');
+    circle(134, 2, 7, '#4976e5');
+    glint(-142, -63, 16, '#8a71d8');
+    glint(105, 82, 13, '#e07546');
+    ctx.restore();
+  }
+
+  const bg = ctx.createLinearGradient(0, 0, 1080, 1440);
+  bg.addColorStop(0, '#fffbf5');
+  bg.addColorStop(.55, '#f9fbff');
+  bg.addColorStop(1, '#eaf2ff');
+  box(0, 0, 1080, 1440, bg);
+  glow(1010, 24, 592, '137,185,255', .25);
+  glow(242, 93, 578, '255,192,147', .19);
+  glow(20, 1070, 585, '255,211,174', .22);
+  planet();
+  ctx.beginPath();
+  ctx.arc(114, 106, 47, 0, Math.PI * 2);
+  ctx.fillStyle = '#fff';
+  ctx.fill();
+  ctx.strokeStyle = '#e75b29';
+  ctx.lineWidth = 5;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(114, 106, 36, .33, 1.72 * Math.PI);
+  ctx.strokeStyle = '#f0aa88';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  line('AI', 114, 108, 77, 43, ink, 800, 43, 'center');
+  line('AI 七日课表', 186, 83, 470, 37, ink, 700);
+  line('三步排出你的学习路线', 187, 132, 470, 27, dim);
+
+  if (!work) {
+    line('你的路线是', 66, 224, 560, 30, orange, 700);
+    line(title, 62, 304, 621, 78, ink, 800, 44);
+    if (outcome) line('本周目标  ·  ' + outcome, 67, 391, 948, 33, soft, 500, 27);
+    card(449, 648);
+    line(levelTime, 108, 507, 864, 32, ink, 700, 26);
+    box(108, 553, 864, 2, '#e3e9f4');
+    ['现在学', '接着学', '以后学'].forEach((label, i) => {
+      const course = (model.courses || [])[i] || {};
+      const top = 583 + i * 170;
+      box(108, top, 9, 134, rails[i], 4.5);
+      line(label, 144, top + 14, 540, 29, colors[i], 700);
+      line('0' + (i + 1), 971, top + 14, 88, 27, colors[i], 700, 27, 'right');
+      line(course.title, 144, top + 67, 828, 41, ink, 700, 29);
+      line(course.source, 144, top + 119, 828, 28, dim, 400, 23);
+    });
+    card(1122, 196, '#fffcf7');
+    line('现在先别学', 108, 1169, 864, 29, orange, 700);
+    paragraph(model.avoid, 108, 1222, 864, 32, 26, 43, 2, soft);
+    progress(1375, 70);
+  } else {
+    line('我的七日学习记录', 66, 224, 600, 30, orange, 700);
+    line(outcome || title, 62, 303, 952, 59, ink, 800, 38);
+    line([outcome && title, levelTime].filter(Boolean).join('  ·  '), 66, 384, 948, 30, soft, 500, 24);
+    card(438, 606);
+    progress(493, 108);
+    days.forEach((day, i) => {
+      const y = 578 + i * 70;
+      const done = day.done == null ? i < completed : day.done;
+      box(108, y - 36, 864, 2, '#e5ebf5');
+      line('D' + (i + 1), 108, y, 70, 31, done ? orange : blue, 700);
+      line(day.title, 194, y, 622, 32, ink, 500, 26);
+      box(840, y - 22, 132, 44, done ? '#ddf6ee' : '#eff3fa', 22);
+      line(done ? '已完成' : '未完成', 906, y, 116, 25, done ? '#0d664e' : dim, 600, 25, 'center');
+    });
+    const summary = clean(model.summary);
+    card(1070, 250, '#fffcf7');
+    line(summary ? '我的成果总结' : '本周进度', 108, 1116, 864, 29, orange, 700);
+    const fallback = completed === 7 ? '七天任务已全部完成。' : '七天任务中，还剩 ' + (7 - completed) + ' 天待完成。';
+    paragraph(summary || fallback, 108, 1166, 864, 32, 25, 40, 4, soft);
+    line('七日学习记录  ·  个人打卡', 68, 1375, 943, 27, dim, 500);
+  }
+  return canvas;
+}
+
+</script>
+<script>
+// Inline, resolution-independent orbital artwork. No remote assets.
+function orbitalArt(){
+  let seed=17;
+  const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+  const stars=Array.from({length:190},(_,i)=>{
+    const x=rand()*700,y=rand()*650,r=rand();
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(.25+r*r*1.55).toFixed(1)}" fill="${i%3?'#4166bf':'#e9844b'}" opacity="${(.18+rand()*.55).toFixed(2)}"/>`;
+  }).join('');
+  const lines=Array.from({length:34},(_,i)=>`<ellipse rx="${211+i*1.87}" ry="${53+i*.84}" stroke="url(#band)" stroke-width="${.2+rand()*.82}" opacity="${.15+rand()*.58}"/>`).join('');
+  const pin=(x,y,r,color)=>`<g transform="translate(${x} ${y})"><circle r="${r*2.2}" fill="${color}" opacity=".5" filter="url(#fog)"/><circle r="${r}" fill="${color}"/><circle r="${r*.7}" fill="url(#bead)" cx="${-r*.2}" cy="${-r*.25}"/></g>`;
+  return `<svg class="sky" viewBox="0 0 700 650" fill="none" aria-hidden="true">
+    <defs>
+      <radialGradient id="planet" cx="29%" cy="13%" r="92%">
+        <stop stop-color="#ffffff"/><stop offset=".21" stop-color="#f6faff"/><stop offset=".49" stop-color="#c3dafe"/>
+        <stop offset=".76" stop-color="#7d9efa"/><stop offset=".91" stop-color="#657bda"/><stop offset="1" stop-color="#aaacff"/>
+      </radialGradient>
+      <radialGradient id="heat" cx="4%" cy="68%" r="69%">
+        <stop stop-color="#fff9d9"/><stop offset=".2" stop-color="#ffad79"/><stop offset=".44" stop-color="#f7a79c" stop-opacity=".88"/><stop offset="1" stop-color="#fcd8fa" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="rim" x2=".85" y2=".66"><stop stop-color="white"/><stop offset=".48" stop-color="#ffffff"/><stop offset="1" stop-color="#cbddff" stop-opacity=".75"/></linearGradient>
+      <linearGradient id="band"><stop stop-color="#e94e1a" stop-opacity=".48"/><stop offset=".19" stop-color="#ff723a"/><stop offset=".38" stop-color="#ffbb85"/><stop offset=".53" stop-color="#fff5fa"/><stop offset=".68" stop-color="#8f7ce8"/><stop offset=".83" stop-color="#3c6ee9"/><stop offset="1" stop-color="#3a6bdf" stop-opacity=".5"/></linearGradient>
+      <radialGradient id="bead"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+      <radialGradient id="blueGlow"><stop stop-color="#70a6ff" stop-opacity=".66"/><stop offset="1" stop-color="#689aff" stop-opacity="0"/></radialGradient>
+      <radialGradient id="amberGlow"><stop stop-color="#ffb274" stop-opacity=".72"/><stop offset="1" stop-color="#ff884e" stop-opacity="0"/></radialGradient>
+      <filter id="fog" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="8"/></filter>
+      <g id="tracks" transform="rotate(-28)">
+        <ellipse rx="236" ry="66" stroke="url(#band)" stroke-width="18" opacity=".75" filter="url(#fog)"/>
+        ${lines}<ellipse rx="273" ry="80" stroke="url(#band)" stroke-width="1.3"/>
+        <ellipse rx="192" ry="43" stroke="url(#band)" opacity=".7"/>
+        <ellipse rx="322" ry="105" stroke="url(#band)" opacity=".7"/>
+        <ellipse rx="361" ry="130" stroke="url(#band)" opacity=".45" stroke-dasharray="2 7"/>
+      </g>
+      <clipPath id="front"><path transform="rotate(-28)" d="M-400 0H400V360H-400Z"/></clipPath>
+    </defs>
+    ${stars}
+    <g transform="translate(350 321)">
+      <circle cx="35" cy="-42" r="286" fill="url(#blueGlow)"/>
+      <circle cx="-116" cy="20" r="159" fill="url(#amberGlow)"/>
+      <circle r="250" stroke="#4976cc" opacity=".34" stroke-dasharray="3 10"/>
+      <circle r="211" stroke="#557cb5" opacity=".23"/>
+      <use href="#tracks"/>
+      <circle r="141" fill="url(#planet)"/><circle r="141" fill="url(#heat)" stroke="url(#rim)" stroke-width="1.8"/>
+      <circle r="141" fill="none" stroke="url(#rim)" stroke-width="5" filter="url(#fog)"/>
+      <g clip-path="url(#front)"><use href="#tracks"/></g>
+      ${pin(-237,169,7,'#ff6541')}${pin(201,-190,8.5,'#527fff')}${pin(190,91,5,'#ac91ff')}
+      ${pin(-120,76,3,'#ffdfac')}${pin(80,-158,2.8,'#bfdaff')}
+      <path d="M-167 -136q0 19 19 19-19 0-19 19 0-19-19-19 19 0 19-19M135 138q0 13 13 13-13 0-13 13 0-13-13-13 13 0 13-13" fill="#637ce2"/>
+      <path d="M-91 -233v18m-9 -9h18M-58 181v14m-7 -7h14M264 -59v12m-6 -6h12" stroke="#4975d2" stroke-width="2"/>
+      <circle cx="-128" cy="76" r="77" fill="url(#amberGlow)" opacity=".65"/>
+      <circle cx="92" cy="-130" r="94" fill="url(#blueGlow)" opacity=".22"/>
+    </g>
+  </svg>`;
+}
+
+</script>
+<script>
+'use strict';
+const root=document.querySelector('#root'), popup=document.querySelector('#popup'), message=document.querySelector('#message');
+const key='ai7.plans.v1';
+const viewer=document.getElementById('viewer');
+const typeKey='ai7.largeText';
+const pageRoot=document.documentElement;
+try{pageRoot.classList.toggle('large',localStorage.getItem(typeKey)==='1')}catch{}
+const $=selector=>document.querySelector(selector);
+const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shapes={
+  next:'M4 12h16m-6-6 6 6-6 6',back:'M20 12H4m6 6-6-6 6-6',right:'m9 6 6 6-6 6',
+  down:'m6 9 6 6 6-6',check:'m5 12 4 4L19 6',cancel:'M6 6l12 12M6 18 18 6',
+  calendar:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2',
+  time:'M12 3a9 9 0 1 0 .01 0M12 7v5l3 2',tune:'M4 8h7m4 0h5M4 16h3m4 0h9M11 6v4M7 14v4',
+  book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+  swap:'M3 7h17l-4-4M21 17H4l4 4',link:'M14 4h6v6m0-6L10 14m0-9H6q-2 0-2 2v11q0 2 2 2h11q2 0 2-2v-4',
+  save:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+  image:'M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM3 17l5-5 4 4 4-5 5 6M15 7h.2v.2H15z',
+  share:'M9 8l3-4 3 4m-3-4v11m-5-5H4v10h16V10h-3',edit:'M15 5l4 4M4 20l5-1L21 7l-4-4L5 15z',
+  star:'M12 2q0 10 10 10-10 0-10 10 0-10-10-10Q12 12 12 2Z',
+  trash:'M3 6h18M9 3h6M5 6l1 15h12l1-15M10 10v7m4-7v7',
+  history:'M3 4v6h6M3 10a9 9 0 1 1 1.6 7M12 7v5l3 2'
+};
+function icon(k,size=19){
+  return `<svg class="ico" aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="${shapes[k]}"/></svg>`;
+}
+let volatile=false, records=[], rawSaved=null, timer, toastTimer, lastFocus;
+try{
+  rawSaved=localStorage.getItem(key);
+  if(rawSaved){
+    const parsed=JSON.parse(rawSaved);
+    if(!Array.isArray(parsed)||!parsed.every(validPlan))throw Error('无效记录');
+    records=parsed;
+  }
+}catch{volatile=true}
+function save(){
+  if(volatile)return;
+  try{
+    if(localStorage.getItem(key)!==rawSaved)throw Error('本地记录已在别的窗口更改');
+    const updated=JSON.stringify(records);
+    localStorage.setItem(key,updated);
+    rawSaved=updated;
+  }catch{
+    volatile=true;
+    if(!$('.warning'))root.insertAdjacentHTML('afterbegin',warning());
+    toast('本次修改未保存，请先复制重要笔记');
+  }
+}
+function warning(){
+  return volatile?'<div class="warning">本地保存不可用或记录已在其他窗口更改。本次修改仅在此页有效，请先备份笔记再刷新。</div>':'';
+}
+let state={page:'home'},active=null, mode='plan',expand=0;
+const get=id=>records.find(p=>p.id===id);
+const firstOpen=p=>p.done.indexOf(false);
+function toast(msg){
+  clearTimeout(toastTimer);
+  message.textContent=msg;
+  message.classList.add('show');
+  toastTimer=setTimeout(()=>message.classList.remove('show'),2400);
+}
+function go(next,replace=false){
+  clearTimeout(timer);
+  if(viewer.open)viewer.close();
+  if(popup.open)popup.close();
+  state=next;
+  try{history[replace?'replaceState':'pushState'](state,'')}catch{}
+  render();
+}
+window.addEventListener('popstate',e=>{
+  clearTimeout(timer);
+  if(viewer.open)viewer.close();
+  if(popup.open)popup.close();
+  state=e.state?.page?e.state:{page:'home'};
+  render();
+});
+function header(){
+  return `<header><button data-a="home" class="identity" aria-label="AI 七日课表首页"><span class="mark">AI</span><span class="brand">AI 七日课表<small>少一点收藏，多一点行动</small></span></button>
+    <div class="tools">
+      <button class="size-button" data-a="large" aria-label="大字模式" aria-pressed="${pageRoot.classList.contains('large')}" title="切换大字模式"><span aria-hidden="true">A<span>A</span></span>大字</button>
+      <button class="my" data-a="mine">${icon('calendar',18)}我的课表${records.length?'<i></i>':''}</button>
+    </div></header>`;
+}
+function render(){
+  active=get(state.id);
+  if(state.page==='result'&&!active)state={page:'home'};
+  document.body.dataset.page=state.page;
+  document.title=state.page==='result'?paths[active.route].title+' · AI 七日课表':'AI 七日课表';
+  let html;
+  switch(state.page){
+    case 'quiz':html=quiz();break;
+    case 'result':expand=firstOpen(active);html=result();break;
+    case 'loading':html=loading();break;
+    default:html=home();
+  }
+  root.innerHTML=warning()+header()+html;
+  window.scrollTo(0,0);
+  const h=$('h1');
+  if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
+}
+function home(){
+  const last=records[0],cont=last&&firstOpen(last);
+  const count=new Set(Object.values(paths).flatMap(r=>r.courses.map(c=>c.url))).size;
+  return `<main class="home enter">
+    <section class="hero">
+      <div class="cosmos">${orbitalArt()}</div>
+      <div class="hero-copy">
+        <div class="speed"><i></i>30 秒生成学习路线</div>
+        <h1>你现在该学<br><span class="subjects"><em>Agent、</em>AI 编程</span><br>还是大模型？</h1>
+        <p>回答 3 个问题，帮你选出 3 门课，<br class="narrow">排好接下来 7 天的学习计划。</p>
+        <button class="primary start" data-a="start">${last?'重新排课':'开始排课'} ${icon('next',24)}</button>
+        ${last?`<button class="resume" data-a="resume" data-id="${last.id}">${icon('history',17)} ${cont<0?'回顾成果':'继续第 '+(cont+1)+' 天'} · ${paths[last.route].short} ${icon('right',16)}</button>`:
+         `<div class="assure">${icon('check',14)}无需登录 ${icon('check',14)}免费使用 ${icon('check',14)}进度仅存本机</div>`}
+      </div>
+    </section>
+    <div class="stats">${[[count,'精选学习资料'],[directions.length,'学习方向'],[7,'行动课表']].map(([n,t],i)=>`<div><b>${n}<small>${[' 篇',' 个',' 天'][i]}</small></b><span>${t}</span></div>`).join('')}</div>
+  </main>`;
+}
+function quiz(){
+  const i=state.step, data=steps[i];
+  return `<main class="quiz enter">
+   <div class="nav"><button class="bare" data-a="prev" aria-label="上一步">${icon('back',25)}</button><b>${i+1} <span>/ 3</span></b><span class="muted">约 ${[30,20,10][i]} 秒</span></div>
+   <div class="meter"><i style="width:${(i+1)/3*100}%"></i></div>
+   <div class="quiz-title"><strong>第${'一二三'[i]}步 <em>·</em> ${data.tag}</strong>
+    <h1>${data.question}</h1><p>${data.hint}</p></div>
+   <div class="choices">${data.options.map(([main,sub],k)=>`
+     <button class="choice ${state.answers[i]===k?'chosen':''}" data-a="pick" data-i="${k}">
+     <b>${'ABCDEF'[k]}</b><span>${main}<small>${sub}</small></span>${icon(state.answers[i]===k?'check':'right',17)}</button>`).join('')}</div>
+  </main>`;
+}
+function loading(){
+  timer=setTimeout(()=>{
+    const p=buildPlan(state.answers);
+    records.unshift(p);save();
+    go({page:'result',id:p.id},true);
+  },window.matchMedia('(prefers-reduced-motion: reduce)').matches?30:730);
+  return `<main class="loading"><div class="spinner"><i></i></div><h1>正在为你排课</h1><p>匹配你的基础、目标和时间…</p></main>`;
+}
+function result(){
+  const p=active,m=detail(p);
+  return `<main class="results enter">
+    <div class="nav"><button class="bare" data-a="home" aria-label="回到首页">${icon('back',24)}</button><b>你的专属 AI 课表</b><button class="text" data-a="retest">重测</button></div>
+    <div class="route">
+      <div class="route-name"><small>你的路线是</small><h1>${m.title}</h1>
+        <div class="tags"><span>${m.level}</span><button data-a="pace">${m.time} ${icon('edit',14)}</button></div>
+      </div>
+      <div class="insight"><strong>${icon('star',17)} 给你的建议</strong><p>${advice[p.level]}${m.focus}</p>
+        <div>本周目标 · ${m.outcome}</div></div>
+    </div>
+    <div class="fast"><button data-a="today">${icon('calendar')}${m.completed===7?'看我的成果':m.completed?'继续第 '+(firstOpen(p)+1)+' 天':'开始第 1 天'}${icon('next',17)}</button><button data-a="poster">${icon('image')}生成课表卡</button></div>
+    <div class="columns">
+      <section><h2><em>01</em>三门课，按这个顺序学</h2>
+        <div id="courses">${courseList(m)}</div>
+        <div class="avoid"><strong>现在先别学</strong><p>${m.avoid}</p></div>
+      </section>
+      <section id="week"><h2><em>02</em>你的 7 天行动课表</h2>
+        <div class="week-box"><div id="days">${dayList(m)}</div>
+        <button data-a="work" class="workbtn">${icon('star',17)} 查看学习成果 ${icon('right',16)}</button></div>
+      </section>
+    </div>
+    <div class="finish"><button data-a="poster" class="primary">${icon('image',21)}生成我的课表卡</button>
+    <button class="secondary" data-a="start">重新排课</button>
+    <p class="foot">章节来自精选公开资料，精读时间为估算值。<br>课程页面打不开时，可换课或复制资料搜索。</p></div>
+  </main>`;
+}
+function courseList(m){
+  return m.courses.map((c,i)=>`<article class="course accent${i}" id="course${i}">
+    <div class="label"><i></i>${phases[i]}</div><h3>${safe(c.title)}</h3>
+    <div class="meta">${safe(c.source)} <span>·</span> 精读约 ${c.minutes} 分钟</div>
+    <p>${safe(c.learn)}</p><div class="locate">${icon('book',16)}<span>${safe(c.chapter)}</span></div>
+    <div class="actions"><a class="open" href="${safe(c.url)}" target="_blank" rel="noopener noreferrer">去学这一课 ${icon('link',16)}</a>
+    <a class="search" href="https://www.xiaohongshu.com/search_result?keyword=${encodeURIComponent(c.title)}" target="_blank" rel="noopener noreferrer">小红书搜课 ${icon('link',13)}</a>
+    <button class="swap" data-i="${i}" data-a="swap">${icon('swap',16)}换课</button>
+    <button class="find" title="复制课程资料" aria-label="复制课程资料或查找帮助" data-i="${i}" data-a="find">更多</button></div>
+  </article>`).join('');
+}
+function dayList(m){
+  return `<div class="count"><span>已完成 <b>${m.completed}</b> / 7 天</span><button data-a="pace">${m.time} ${icon('tune',17)}</button></div>
+   <div class="segments">${m.days.map(d=>`<i class="${d.done?'lit':''}"></i>`).join('')}</div>
+   ${m.days.map((d,i)=>`<div class="day ${expand===i?'expanded':''} ${d.done?'done':''}" id="day${i}">
+    <button class="day-title" data-a="expand" data-i="${i}" aria-expanded="${expand===i}">
+    <b>D${i+1}</b><span>${safe(d.title)}</span>${d.done?icon('check',18):''}${icon('down',17)}</button>
+    ${expand===i?dayBody(d,i,m):''}</div>`).join('')}
+   ${m.completed===7?`<p class="congrats">七天全部完成！写下这周的收获，留一张成果卡。</p>`:''}`;
+}
+function dayBody(d,i,m){
+  const c=m.courses[d.lesson];
+  return `<div class="day-body">
+    <a href="${safe(c.url)}" target="_blank" rel="noopener noreferrer" class="read">${icon('book',16)}<span>${i===6?'回顾':'参考'} · ${safe(c.title)}</span>${icon('link',14)}</a>
+    <p class="day-hint">${active.pace===0?'用前 2 分钟扫读，余下时间做练习。':'边读边练，阅读计入下方时间。'}${safe(c.chapter)}</p>
+    ${d.supplement?`<a class="extra" target="_blank" rel="noopener noreferrer" href="${safe(d.supplement.url)}">选读 · ${safe(d.supplement.title)} ${icon('link',14)}</a>`:''}
+    <div class="tasks">${d.actions.map((a,k)=>`<div><b>${['10','20','30'][k]} 分钟</b><span>${safe(a)}</span></div>`).join('')}</div>
+    <div class="check"><strong>完成标准</strong>${safe(d.check)}</div>
+    <label class="notes">我的笔记 <small>仅保存在此浏览器，不进入海报</small>
+     <textarea data-note="${i}" maxlength="2000" placeholder="记下今天的收获，或粘贴作品链接…" rows="2">${safe(d.note)}</textarea></label>
+    <button class="${d.done?'secondary':'primary'} markday" data-a="done" data-i="${i}">${d.done?'撤销本日打卡':icon('check')+'完成第 '+(i+1)+' 天'}</button>
+  </div>`;
+}
+function updateDays(){
+  $('#days').innerHTML=dayList(detail(active));
+}
+function focusDay(i){
+  expand=i;updateDays();
+  const panel=$('#day'+i);
+  if(panel)panel.scrollIntoView({block:'start',behavior:motion()});
+}
+function motion(){return matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'}
+function modal(title,content,wide=false){
+  if(!popup.open)lastFocus=document.activeElement;
+  popup.className=wide?'wide':'';
+  popup.innerHTML=`<div class="modal-title"><h2 id="dialogtitle">${title}</h2><button class="bare" data-a="close" aria-label="关闭">${icon('cancel',22)}</button></div><div class="modal-content">${content}</div><div id="status" role="status"></div>`;
+  if(!popup.open)popup.showModal();
+  popup.scrollTop=0;
+  popup.querySelector('button').focus({preventScroll:true});
+}
+popup.addEventListener('close',()=>{if(!popup.open){popup.innerHTML='';if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true})}});
+popup.addEventListener('click',e=>{if(e.target===popup){const r=popup.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)popup.close()}});
+function mine(){
+  modal('我的课表',records.length?`<p class="near">学习进度和笔记保存在当前浏览器中。</p>${records.map(p=>{
+   const m=detail(p);
+   return `<div class="saved"><button class="pick-saved" data-id="${p.id}" data-a="resume"><b>${m.title} <em>${m.completed}/7 天</em></b><small>${m.level} · ${m.time}</small><small>${new Date(p.created).toLocaleDateString('zh-CN')} 创建</small></button>
+   <button class="bare" data-id="${p.id}" data-a="remove" aria-label="删除${safe(m.title)}">${icon('trash')}</button></div>`;
+  }).join('')}<button class="secondary full" data-a="start">再排一份课表</button>`:`<div class="empty">${icon('calendar',38)}<h3>还没有课表</h3><p>回答 3 个问题，找到适合你的第一课。</p></div><button class="primary full" data-a="start">开始排课 ${icon('next')}</button>`);
+}
+function swap(i){
+  const route=paths[active.route];
+  modal('换一门课',`<p class="near">替换「${phases[i]}」这门课，保留打卡和笔记。</p>${route.courses.map((c,n)=>active.lessons.includes(n)?'':`<button class="option" data-a="replace" data-i="${i}" data-n="${n}"><span>${safe(c.title)}<small>${safe(c.learn)}</small><small>${safe(c.source)} · 约 ${c.minutes} 分钟</small></span>${icon('right')}</button>`).join('')}`);
+}
+function poster(which){
+  mode=which;
+  const work=which==='work';
+  modal(work?'我的学习成果':'我的课表卡',`<div class="modes">
+   <button data-a="poster" aria-pressed="${!work}">学习课表</button><button data-a="work" aria-pressed="${work}">学习成果</button></div>
+   <div class="poster-grid"><button type="button" class="paper" data-a="preview" aria-haspopup="dialog"><img id="picture" alt="${work?'学习成果海报':'学习课表海报'}"><span>查看大图</span></button><div class="paper-actions">
+   ${work?`<label>写下想展示的成果<textarea id="summary" maxlength="80" rows="3" placeholder="例如，我用三个案例测试了自己的 AI 助手。">${safe(active.summary)}</textarea></label><small>这段文字会出现在海报上，请勿填写隐私信息。日常笔记不会展示。</small>`:
+     `<h3>${paths[active.route].title}</h3><p>三门课程、学习顺序和本周目标，都在这张卡片里。</p>`}
+    <button class="primary full" data-a="download">${icon('save')}保存图片</button>
+    ${typeof navigator.share==='function'?`<button class="secondary full" data-a="share">${icon('share')}分享图片</button>`:''}
+    <small>PNG · 1080 × 1440<br>手机也可以长按图片保存</small></div></div>`,true);
+  refreshPoster();
+}
+function refreshPoster(){
+  const canvas=document.createElement('canvas');
+  try{
+    drawPoster(canvas,{...detail(active),mode});
+    $('#picture').src=canvas.toDataURL('image/png');
+  }catch{$('#status').textContent='图片生成失败，请尝试使用系统浏览器重新打开。'}
+}
+// Keep the input and its cursor intact while inspecting the actual PNG.
+function scalePoster(enlarge){
+  const frame=viewer.querySelector('.viewport');
+  const image=frame.querySelector('img');
+  const middle=(frame.scrollTop+frame.clientHeight/2)/Math.max(1,image.offsetHeight);
+  viewer.classList.toggle('enlarged',enlarge);
+  viewer.querySelector('.scale').textContent=enlarge?'适应宽度':'放大';
+  frame.scrollLeft=0;
+  frame.scrollTop=middle*image.offsetHeight-frame.clientHeight/2;
+}
+function previewPoster(){
+  const picture=$('#picture');
+  if(!picture?.src)return;
+  const img=viewer.querySelector('img');
+  img.src=picture.src;
+  img.alt=picture.alt;
+  viewer.showModal();
+  scalePoster(innerWidth<=540);
+  const frame=viewer.querySelector('.viewport');
+  frame.scrollTo(0,0);
+  frame.focus({preventScroll:true});
+}
+viewer.addEventListener('close',()=>{
+  viewer.querySelector('img').removeAttribute('src');
+  viewer.classList.remove('enlarged');
+});
+viewer.addEventListener('click',e=>{
+  if(e.target===viewer.querySelector('img'))scalePoster(!viewer.classList.contains('enlarged'));
+  if(e.target!==viewer)return;
+  const r=viewer.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)viewer.close();
+});
+async function exportPNG(share){
+  const src=$('#picture')?.src;
+  if(!src){$('#status').textContent='图片尚未生成，请重试';return}
+  const fileName=paths[active.route].short+'-'+(mode==='work'?'学习成果':'七日课表')+'.png';
+  if(share){
+    try{
+      const data=Uint8Array.from(atob(src.split(',')[1]),s=>s.charCodeAt(0));
+      const files=[new File([data],fileName,{type:'image/png'})];
+      if(!navigator.canShare?.({files}))throw Error();
+      await navigator.share({title:'AI 七日课表',files});
+    }catch(e){if(e.name!=='AbortError'&&$('#status'))$('#status').textContent='此浏览器不支持直接分享图片，请先保存图片。'}
+    return;
+  }
+  const a=document.createElement('a');a.href=src;a.download=fileName;popup.appendChild(a);a.click();a.remove();
+  $('#status').textContent='若浏览器没有开始下载，可长按或右键保存图片。';
+}
+document.addEventListener('input',e=>{
+  const el=e.target;
+  if(!active)return;
+  if(el.id==='summary'){
+    active.summary=el.value;save();refreshPoster();
+  }else if(el.matches('[data-note]')){
+    active.notes[Number(el.dataset.note)]=el.value;save();
+  }
+});
+document.addEventListener('click',async e=>{
+  const btn=e.target.closest('button[data-a]');
+  if(!btn||btn.disabled||!btn.isConnected)return;
+  const {a,id}=btn.dataset, i=Number(btn.dataset.i);
+  switch(a){
+    case 'large':{
+      const enabled=pageRoot.classList.toggle('large');
+      btn.setAttribute('aria-pressed',String(enabled));
+      const label=enabled?'已开启大字模式':'已恢复标准字号';
+      try{localStorage.setItem(typeKey,enabled?'1':'0');toast(label)}
+      catch{toast(label+'，仅本页有效')}
+      break;
+    }
+    case 'home': go({page:'home'});break;
+    case 'mine':mine();break;
+    case 'close':popup.close();break;
+    case 'resume':{
+      const p=get(id);
+      records=[p,...records.filter(q=>q!==p)];save();
+      go({page:'result',id});
+      if(firstOpen(p)>=0)focusDay(expand);
+      break;
+    }
+    case 'remove':
+      modal('删除这份课表？',`<p>《${paths[get(id).route].title}》的打卡和笔记也将删除，无法恢复。</p><div class="duo"><button class="secondary" data-a="mine">取消</button><button class="primary" data-a="delete" data-id="${id}">确认删除</button></div>`);break;
+    case 'delete':
+      records=records.filter(p=>p.id!==id);save();
+      if(active?.id===id||state.page==='home')go({page:'home'},true);else mine();
+      break;
+    case 'start':go({page:'quiz',step:0,answers:[]});break;
+    case 'retest':go({page:'quiz',step:0,answers:[active.level,directions.indexOf(active.route),active.pace]});break;
+    case 'prev':if(state.step)go({...state,step:state.step-1},true);else go({page:'home'});break;
+    case 'pick':{
+      const answers=state.answers.slice();answers[state.step]=i;
+      try{history.replaceState({...state,answers},'')}catch{}
+      if(state.step===2)go({page:'loading',answers});
+      else go({page:'quiz',step:state.step+1,answers});
+      break;
+    }
+    case 'expand':expand=expand===i?-1:i;updateDays();
+      const panel=$('#day'+i);
+      panel.querySelector('button').focus({preventScroll:true});
+      if(expand>=0&&(panel.getBoundingClientRect().top<0||panel.getBoundingClientRect().bottom>innerHeight))panel.scrollIntoView({block:'start',behavior:motion()});break;
+    case 'today':if(firstOpen(active)<0)poster('work');else focusDay(firstOpen(active));break;
+    case 'pace':
+      modal('调整每天的学习时间',`<p class="near">调整练习量，课程、打卡和笔记都会保留。</p>${steps[2].options.map(([t,s],n)=>`<button class="option ${active.pace===n?'chosen':''}" data-a="setpace" data-i="${n}"><span>${t}<small>${s}</small></span>${icon(active.pace===n?'check':'right')}</button>`).join('')}`);break;
+    case 'setpace':
+      active.pace=i;save();popup.close();
+      $('.tags button').innerHTML=durationText(i)+' '+icon('edit',14);
+      updateDays();toast('已调整为'+durationText(i));break;
+    case 'swap':swap(i);break;
+    case 'replace':
+      active.lessons[i]=Number(btn.dataset.n);save();popup.close();
+      $('#courses').innerHTML=courseList(detail(active));updateDays();toast('课程和每日参考资料已更新');break;
+    case 'find':{
+      const c=detail(active).courses[i];
+      modal('找不到课程？',`<p>如果原网站无法打开，复制下方资料名与章节提示搜索，或选择另一门课。练习可以离线完成。</p>
+       <textarea id="lookup" readonly rows="4">${safe(c.source+' '+c.title+'\n'+c.chapter+'\n'+c.url)}</textarea>
+       <div class="duo"><button class="secondary" data-a="swap" data-i="${i}">换一课</button><button class="primary" data-a="copy">复制资料</button></div>`);break;
+    }
+    case 'copy':{
+      const t=$('#lookup');t.select();
+      try{await navigator.clipboard.writeText(t.value);$('#status').textContent='已复制资料'}catch{if($('#status'))$('#status').textContent='文字已选中，请手动复制'}break;
+    }
+    case 'done':{
+      active.done[i]=!active.done[i];save();
+      const yes=active.done[i],next=firstOpen(active);
+      const top=$('#day'+i).getBoundingClientRect().top;
+      expand=yes?next:i;
+      updateDays();
+      $('.fast button').innerHTML=icon('calendar')+(next<0?'看我的成果':active.done.some(Boolean)?'继续第 '+(next+1)+' 天':'开始第 1 天')+icon('next',17);
+      if(yes&&next>=0)focusDay(next);
+      else window.scrollBy(0,$('#day'+i).getBoundingClientRect().top-top);
+      if(next<0)poster('work');else toast(yes?'第 '+(i+1)+' 天已完成':'已撤销，笔记仍然保留');
+      break;
+    }
+    case 'work':case 'poster':poster(a==='work'?'work':'plan');break;
+    case 'preview':previewPoster();break;
+    case 'scale':scalePoster(!viewer.classList.contains('enlarged'));break;
+    case 'hide-preview':viewer.close();break;
+    case 'download':case 'share':await exportPNG(a==='share');break;
+  }
+});
+go(history.state?.page&&history.state.page!=='loading'?history.state:{page:'home'},true);
+
+</script>
+</body>
+</html>
