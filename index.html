@@ -247,6 +247,9 @@ dialog[open]{animation:enter .18s ease-out}
 .modal-title h2{font-size:21px}
 .modal-content{padding:22px 24px 24px}
 .modal-content p{line-height:1.8;margin-bottom:18px}
+.course-search label{font-size:var(--sub);font-weight:600;color:var(--blue)}
+.course-search textarea{resize:none;background:var(--soft);border-color:var(--control);font-weight:600;user-select:text;-webkit-user-select:text}
+.course-search .full{min-height:50px}
 .option{width:100%;padding:16px;font-size:var(--body-size);min-height:70px;gap:8px;border-radius:14px}
 .option+.option,.full+.full{margin-top:10px}
 .duo,.modes{gap:10px}
@@ -491,48 +494,56 @@ const catalogA = {
     courses: [
       {
         title: '给 AI 的第一条工作指令', source: '微软 · Copilot',
+        keyword: 'Copilot 提示词入门',
         url: 'https://support.microsoft.com/zh-cn/microsoft-365-copilot/get-started-writing-prompts-in-microsoft-365-copilot',
         chapter: '从「了解近况」读到「编辑」',
         learn: '区分提问、起草和修改，选出最适合当前任务的一种说法。', minutes: 5
       },
       {
         title: '怎样把模糊要求讲清楚', source: '微软 · Copilot',
+        keyword: 'AI 提示词怎么写',
         url: 'https://support.microsoft.com/zh-cn/microsoft-365-copilot/get-better-copilot-responses-with-great-prompting',
         chapter: '对比开头两条博客写作指令',
         learn: '补全目标、背景、依据和输出格式，让 AI 知道哪些内容可以用。', minutes: 6
       },
       {
         title: '把零散笔记整理成待办', source: '微软 · OneNote',
+        keyword: 'OneNote AI 整理待办',
         url: 'https://support.microsoft.com/zh-cn/onenote/welcome-to-copilot-in-onenote',
         chapter: '读「理解笔记」下的汇总和创建任务列表',
         learn: '把进展与待办分开，避免把计划中的工作写成已完成。', minutes: 8
       },
       {
         title: '从会议讨论提取下一步', source: '微软 · Teams',
+        keyword: 'Teams AI 会议纪要',
         url: 'https://support.microsoft.com/zh-cn/teams/copilot/catch-up-on-meetings-with-microsoft-365-copilot-in-teams',
         chapter: '查看「召开更有效的会议」中的问题示例',
         learn: '从讨论中找出已定事项、不同意见和还需要回答的问题。', minutes: 8
       },
       {
         title: '把流水账改成一页简报', source: '微软 · Copilot',
+        keyword: 'Copilot 工作简报',
         url: 'https://support.microsoft.com/zh-cn/microsoft-365-copilot/iterate-copilot-output',
         chapter: '找到「有效的迭代」下的状态更新示例',
         learn: '沿用原始材料，针对阅读对象调整结构，优先说明需要对方决定的事。', minutes: 10
       },
       {
         title: '核查 AI 摘要里的事实', source: '微软 · Copilot',
+        keyword: 'AI 摘要 事实核查',
         url: 'https://support.microsoft.com/zh-cn/microsoft-365-copilot/evaluate-copilot-output-for-clarity-accuracy-tone-and-coverage',
         chapter: '先读「检查准确性」，再读「检查上下文」',
         learn: '逐项回查数字、日期和前提，标出缺少依据的结论。', minutes: 9
       },
       {
         title: '从长文档中找准依据', source: '微软 · Copilot',
+        keyword: 'Copilot 长文档问答',
         url: 'https://support.microsoft.com/zh-cn/microsoft-365-copilot/how-reference-and-document-lengths-affect-copilot-responses',
         chapter: '读「较长文档的提示」',
         learn: '将长材料分段处理，给每项结论留下可复查的出处。', minutes: 7
       },
       {
         title: '把好用的摘要做成模板', source: '微软 · Teams',
+        keyword: 'AI 会议纪要模板',
         url: 'https://support.microsoft.com/zh-cn/teams/meetings/customize-recap-summaries-in-microsoft-teams',
         chapter: '查看「自定义摘要模板」中的创建和预览步骤',
         learn: '提炼每周固定栏目，用新材料预览，发现遗漏后再定稿。', minutes: 10
@@ -599,48 +610,56 @@ const catalogA = {
     courses: [
       {
         title: '用灵感板确定画面基调', source: 'Adobe · Firefly',
+        keyword: 'Firefly 灵感板',
         url: 'https://helpx.adobe.com/cn/firefly/web/create-mood-boards/firefly-boards/create-mood-boards.html',
         chapter: '查看「收集视觉元素」和画布示例',
         learn: '选出能代表主题的颜色、光线和主体，集中到一张参考板上。', minutes: 6
       },
       {
         title: '把一句描述变成画面', source: 'Adobe · Firefly',
+        keyword: 'Firefly 文生图提示词',
         url: 'https://helpx.adobe.com/cn/firefly/web/work-with-images/generate-images/generate-images-from-text-descriptions.html',
         chapter: '看「纵横比」和「内容类型」的设置示例',
         learn: '根据图文或竖屏用途选好比例，再描述主体和背景。', minutes: 8
       },
       {
         title: '用远景和特写讲故事', source: 'Adobe · Firefly',
+        keyword: '分镜 远景与特写',
         url: 'https://helpx.adobe.com/cn/firefly/mobile/work-with-audio-and-video/work-with-video/set-shot-size-and-angle-for-videogeneration.html',
         chapter: '查找「镜头尺寸」，对比特写、中景和远景',
         learn: '用远景交代环境，用特写突出观众需要注意的动作。', minutes: 7
       },
       {
         title: '给每个镜头写清动作', source: 'Adobe · Firefly',
+        keyword: 'AI 视频 镜头运动提示词',
         url: 'https://helpx.adobe.com/cn/firefly/web/work-with-audio-and-video/work-with-video/writing-effective-text-prompts-for-video-generation.html',
         chapter: '先读「清晰定义动作」，再看「使用相机角度和移动」',
         learn: '把抽象的感受改写成镜头中能看到的动作和变化。', minutes: 10
       },
       {
         title: '一次只改一个画面细节', source: 'Adobe · Firefly',
+        keyword: 'Firefly 局部重绘',
         url: 'https://helpx.adobe.com/cn/firefly/web/work-with-images/edit-images/edit-an-image-using-text.html',
         chapter: '对比「原始图像」到「第三次编辑」',
         learn: '拆开背景、物体和光线的修改要求，保留故事主体的一致性。', minutes: 8
       },
       {
         title: '从静态分镜到动态镜头', source: 'Adobe · Firefly',
+        keyword: 'Firefly 图生视频',
         url: 'https://helpx.adobe.com/cn/firefly/web/work-with-audio-and-video/work-with-video/generate-videos-using-text-prompts.html',
         chapter: '看文字描述与「合成」参考视频的用法',
         learn: '明确哪些内容保持不变，哪些物体或镜头需要移动。', minutes: 10
       },
       {
         title: '为两段画面设计转场', source: 'Adobe · Firefly',
+        keyword: 'AI 视频 转场教程',
         url: 'https://helpx.adobe.com/cn/firefly/web/work-with-audio-and-video/work-with-video/edit-generated-video-using-text-prompts.html',
         chapter: '比较「原始生成的视频」与添加过渡的示例',
         learn: '找出前后画面能衔接的动作，避免转场打断叙事。', minutes: 8
       },
       {
         title: '给剪辑写一份清楚的说明', source: 'Adobe · Firefly',
+        keyword: '视频剪辑脚本模板',
         url: 'https://helpx.adobe.com/cn/firefly/web/firefly-video-editor/create-quick-cut/writing-effective-text-prompts-for-quick-cut.html',
         chapter: '读「有效提示风格的示例」和更多示例',
         learn: '将素材顺序、节奏和需要保留的片段写成可执行的剪辑要求。', minutes: 9
@@ -707,48 +726,56 @@ const catalogA = {
     courses: [
       {
         title: '动手前画出第一个网页', source: 'MDN',
+        keyword: '网页原型设计入门',
         url: 'https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Getting_started/Your_first_website/What_will_your_website_look_like',
         chapter: '读「第一步：计划」和「绘制草图」',
         learn: '说清页面服务谁、放什么内容、用户怎么操作。', minutes: 7
       },
       {
         title: '用 HTML 搭出清单骨架', source: 'MDN',
+        keyword: 'HTML 列表入门',
         url: 'https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Getting_started/Your_first_website/Creating_the_content',
         chapter: '先看第一个 HTML 文档，再读「列表」',
         learn: '认出页面里的标题和列表，知道要去哪里改文字。', minutes: 12
       },
       {
         title: '用 CSS 调整字号与留白', source: 'MDN',
+        keyword: 'CSS 字体与间距',
         url: 'https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Getting_started/Your_first_website/Styling_the_content',
         chapter: '查看「字体和文本」与盒子示意图',
         learn: '通过字号、行距和边距改善手机上的阅读体验。', minutes: 12
       },
       {
         title: '把开发要求拆给 AI', source: 'GitHub Docs',
+        keyword: 'AI 编程 需求拆解',
         url: 'https://docs.github.com/zh/copilot/concepts/prompting-and-context/prompt-engineering',
         chapter: '从「提供示例」读到「避免歧义」',
         learn: '用明确的例子说明改动范围和预期行为，减少一次改太多造成的返工。', minutes: 9
       },
       {
         title: '用 JavaScript 响应点击', source: 'MDN',
+        keyword: 'JavaScript 点击事件',
         url: 'https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Getting_started/Your_first_website/Adding_interactivity',
         chapter: '在速成课程中查看「函数」和「事件」',
         learn: '沿着点击、处理和显示结果三个步骤，读懂一段交互代码。', minutes: 15
       },
       {
         title: '找出网页出错的具体步骤', source: 'GitHub Docs',
+        keyword: '网页调试 排查报错',
         url: 'https://docs.github.com/zh/get-started/learning-to-code/learning-to-debug-with-github-copilot',
         chapter: '聚焦「调试自己的项目」',
         learn: '对比实际结果和预期结果，带着能复现问题的步骤向 AI 提问。', minutes: 10
       },
       {
         title: '检查 AI 交付的代码', source: 'GitHub Docs',
+        keyword: 'AI 编程 代码审查',
         url: 'https://docs.github.com/zh/copilot/get-started/best-practices',
         chapter: '读「检查 Copilot 的工作」',
         learn: '核对原始需求，识别多余改动，在保留结果前亲自运行检查。', minutes: 8
       },
       {
         title: '让 AI 补齐容易漏掉的测试', source: 'GitHub Docs',
+        keyword: 'GitHub Copilot 单元测试',
         url: 'https://docs.github.com/zh/copilot/tutorials/write-tests',
         chapter: '看单元测试和集成测试两节的提问示例',
         learn: '为单个操作和连续操作分别写出预期结果，修复后再次验证。', minutes: 14
@@ -821,6 +848,7 @@ const catalogB = {
       {
         title: '智能体能替你做哪些事',
         source: '微软 AI 智能体入门',
+        keyword: 'AI 智能体 入门',
         url: 'https://microsoft.github.io/ai-agents-for-beginners/translations/zh-CN/01-intro-to-ai-agents/',
         chapter: '读“什么是 AI 智能体”中的旅行助手例子。',
         learn: '分清生成一段建议和调用工具执行操作的区别。',
@@ -829,6 +857,7 @@ const catalogB = {
       {
         title: '怎样让智能体在合适时机出现',
         source: '微软 AI 智能体入门',
+        keyword: '智能体 触发条件',
         url: 'https://microsoft.github.io/ai-agents-for-beginners/translations/zh-CN/03-agentic-design-patterns/',
         chapter: '在“智能体设计原则”中读空间和时间两节。',
         learn: '判断哪些步骤适合在后台处理，哪些需要打断用户确认。',
@@ -837,6 +866,7 @@ const catalogB = {
       {
         title: '把一句需求拆成可执行的步骤',
         source: '微软 AI 智能体入门',
+        keyword: 'AI Agent 任务规划',
         url: 'https://microsoft.github.io/ai-agents-for-beginners/translations/zh-CN/07-planning-design/',
         chapter: '从“定义总体目标并拆解任务”读到第一段代码前。',
         learn: '为每一步约定输入和产出，让下一步拿到能直接用的结果。',
@@ -845,6 +875,7 @@ const catalogB = {
       {
         title: '给智能体接入一件工具',
         source: '微软 AI 智能体入门',
+        keyword: '智能体 工具调用教程',
         url: 'https://microsoft.github.io/ai-agents-for-beginners/translations/zh-CN/04-tool-use/',
         chapter: '从工具使用场景读到“函数/工具调用”开头。',
         learn: '描述工具用途、必填参数和返回值，再判断何时可以调用。',
@@ -853,6 +884,7 @@ const catalogB = {
       {
         title: '为助手写清规则与权限',
         source: '微软 AI 智能体入门',
+        keyword: 'AI 智能体 权限控制',
         url: 'https://microsoft.github.io/ai-agents-for-beginners/translations/zh-CN/06-building-trustworthy-agents/',
         chapter: '读“构建系统消息框架”中的角色、目标与职责示例。',
         learn: '让助手知道何时可以继续，何时应当停下来请人核对。',
@@ -861,6 +893,7 @@ const catalogB = {
       {
         title: '检索不到依据时如何处理',
         source: '微软 AI 智能体入门',
+        keyword: 'RAG 检索优化',
         url: 'https://microsoft.github.io/ai-agents-for-beginners/translations/zh-CN/05-agentic-rag/',
         chapter: '先看“学习目标”里的失败处理，再查找“重新查询”。',
         learn: '为查不到资料的情况安排补查、停止和人工确认的顺序。',
@@ -869,6 +902,7 @@ const catalogB = {
       {
         title: '一个助手还是多个助手',
         source: '微软 AI 智能体入门',
+        keyword: '多智能体协作',
         url: 'https://microsoft.github.io/ai-agents-for-beginners/translations/zh-CN/08-multi-agent/',
         chapter: '读“适用多智能体的场景”和后面的旅行社例子。',
         learn: '判断哪些工作值得拆给多个助手，并约定交接时要保留的信息。',
@@ -877,6 +911,7 @@ const catalogB = {
       {
         title: '追踪一次失败的智能体任务',
         source: '微软 AI 智能体入门',
+        keyword: 'Agent 调试 追踪',
         url: 'https://microsoft.github.io/ai-agents-for-beginners/translations/zh-CN/10-ai-agents-production/',
         chapter: '从“跟踪记录与跨度”读到调试与延迟的例子。',
         learn: '顺着每一步的记录，找出漏项、重复执行或耗时过长的位置。',
@@ -945,6 +980,7 @@ const catalogB = {
       {
         title: '语言模型怎样猜下一个词元',
         source: 'Google 机器学习速成课',
+        keyword: '大模型 下一个词预测',
         url: 'https://developers.google.com/machine-learning/crash-course/llm?hl=zh-cn',
         chapter: '从“什么是语言模型”读到下雨天的填空概率表。',
         learn: '理解词元是什么，为什么同一个开头可能有不同的续写。',
@@ -953,6 +989,7 @@ const catalogB = {
       {
         title: '从一句话到一串数字',
         source: 'Hugging Face',
+        keyword: '大模型 Token 分词',
         url: 'https://huggingface.co/learn/llm-course/zh-CN/chapter2/4',
         chapter: '看 Tokenizers 开头和按单词切分的第一个例子。',
         learn: '用一个小词表演示文本怎样切分、查表并转成编号。',
@@ -961,6 +998,7 @@ const catalogB = {
       {
         title: '词义在向量空间里有多近',
         source: 'Google 机器学习速成课',
+        keyword: '词向量 余弦相似度',
         url: 'https://developers.google.com/machine-learning/crash-course/embeddings/embedding-space?hl=zh-cn',
         chapter: '看开头的空间示例，再读“静态嵌入”。',
         learn: '用点与点的距离解释相似性，并发现一个词有多种意思时的局限。',
@@ -969,6 +1007,7 @@ const catalogB = {
       {
         title: '读懂 Transformer 结构图',
         source: 'Google 机器学习速成课',
+        keyword: 'Transformer 图解',
         url: 'https://developers.google.com/machine-learning/crash-course/llm/transformers?hl=zh-cn',
         chapter: '在“什么是 Transformer”里对照图 1 和图 2。',
         learn: '从翻译示例看编码器和解码器的分工，认识只有解码器的架构。',
@@ -977,6 +1016,7 @@ const catalogB = {
       {
         title: '解码器怎样逐步生成文本',
         source: 'Hugging Face',
+        keyword: '大模型 解码器原理',
         url: 'https://huggingface.co/learn/llm-course/zh-CN/chapter1/6',
         chapter: '读“解码器”模型正文开头至代表模型列表前。',
         learn: '解释预测下一个词元时为什么只能使用已经出现的内容。',
@@ -985,6 +1025,7 @@ const catalogB = {
       {
         title: '生成、翻译与摘要有何不同',
         source: 'Hugging Face',
+        keyword: '大模型 文本生成任务',
         url: 'https://huggingface.co/learn/llm-course/zh-CN/chapter1/7',
         chapter: '读“编码器-解码器模型”开头的 T5 例子和适用任务。',
         learn: '对照输入端和生成端分别能看到的信息，解释序列到序列任务。',
@@ -993,6 +1034,7 @@ const catalogB = {
       {
         title: '手算一轮 BPE 分词',
         source: 'Hugging Face',
+        keyword: 'BPE 分词原理',
         url: 'https://huggingface.co/learn/llm-course/zh-CN/chapter6/5',
         chapter: '在“BPE 训练”里跟着五个词的例子做第一轮合并。',
         learn: '从相邻符号的频次推导合并规则，理解子词表如何形成。',
@@ -1001,6 +1043,7 @@ const catalogB = {
       {
         title: '提示、微调与蒸馏怎么选',
         source: 'Google 机器学习速成课',
+        keyword: '大模型 提示词 微调 蒸馏',
         url: 'https://developers.google.com/machine-learning/crash-course/llm/tuning?hl=zh-cn',
         chapter: '对照“微调”和“蒸馏”两节，再看提示工程部分。',
         learn: '区分调整输入、针对任务继续训练和让小模型学习大模型的做法。',
@@ -1069,6 +1112,7 @@ const catalogB = {
       {
         title: '从岗位要求倒推该展示的作品',
         source: 'GitHub 文档',
+        keyword: 'AI 岗位 作品集',
         url: 'https://docs.github.com/zh/account-and-profile/tutorials/using-your-github-profile-to-enhance-your-resume',
         chapter: '读步骤 3“展示最佳项目”和步骤 4 开头。',
         learn: '选一个与目标职位相关的项目，明确读者最需要看到的证据。',
@@ -1077,6 +1121,7 @@ const catalogB = {
       {
         title: '写一份看得懂的作品说明',
         source: 'GitHub 文档',
+        keyword: 'GitHub README 编写',
         url: 'https://docs.github.com/zh/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes',
         chapter: '在“关于自述文件”中找出介绍项目时要回答的问题。',
         learn: '在一页内说明项目做什么、有什么用，以及别人如何查看结果。',
@@ -1085,6 +1130,7 @@ const catalogB = {
       {
         title: '把能力与依据排成对照表',
         source: 'GitHub 文档',
+        keyword: '求职 作品集 能力匹配',
         url: 'https://docs.github.com/zh/get-started/writing-on-github/working-with-advanced-formatting/organizing-information-with-tables',
         chapter: '看“创建表”的示例，再看如何在单元格中加入链接。',
         learn: '用固定列名组织要求、证据与结论，方便读者逐行核对。',
@@ -1093,6 +1139,7 @@ const catalogB = {
       {
         title: '让 AI 按原文提取证据',
         source: 'Microsoft Learn',
+        keyword: 'AI 提示词 原文提取',
         url: 'https://learn.microsoft.com/zh-cn/azure/foundry/openai/concepts/prompt-engineering',
         chapter: '在“提示组件”里对读“说明”“主要内容”和“例子”。',
         learn: '把指令、原始材料和示例分开写，减少助手把示例当作真实经历的机会。',
@@ -1101,6 +1148,7 @@ const catalogB = {
       {
         title: '让作品证据可以回查',
         source: 'GitHub 文档',
+        keyword: 'GitHub 作品集 项目记录',
         url: 'https://docs.github.com/zh/get-started/writing-on-github/working-with-advanced-formatting/creating-a-permanent-link-to-a-code-snippet',
         chapter: '对照“链接到代码”和“链接到 Markdown”的示例。',
         learn: '用固定版本和行号定位依据。没有仓库时可在本地样例上标注编号。',
@@ -1109,6 +1157,7 @@ const catalogB = {
       {
         title: '画出证据匹配助手的流程',
         source: 'GitHub 文档',
+        keyword: 'AI 求职助手 工作流',
         url: 'https://docs.github.com/zh/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams',
         chapter: '看“创建 Mermaid 图表”中的首个流程图示例。',
         learn: '用一个分支把找到依据和需要追问两种处理方式画清楚。',
@@ -1117,6 +1166,7 @@ const catalogB = {
       {
         title: '评估回答是否真的有依据',
         source: 'Microsoft Learn',
+        keyword: '大模型 幻觉评估',
         url: 'https://learn.microsoft.com/zh-cn/azure/foundry/concepts/evaluation-evaluators/rag-evaluators',
         chapter: '只读“系统评估”和“进程评估”，跳过配置与代码。',
         learn: '分开检查是否找对材料、回答是否有据、要求是否有遗漏。',
@@ -1125,6 +1175,7 @@ const catalogB = {
       {
         title: '为 AI 助手设计验收案例',
         source: 'Microsoft Learn',
+        keyword: 'AI 助手 测试用例',
         url: 'https://learn.microsoft.com/zh-cn/azure/foundry/concepts/evaluation-evaluators/agent-evaluators',
         chapter: '从评估器表格中找出任务完成、任务遵循和工具选择三项。',
         learn: '把最终结果和执行步骤分开评分，找出看似答对却用错依据的案例。',
@@ -1572,6 +1623,8 @@ try{pageRoot.classList.toggle('large',localStorage.getItem(typeKey)==='1')}catch
 const $=selector=>document.querySelector(selector);
 const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shapes={
+  search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM16 16l5 5',
+  copy:'M9 8h10q2 0 2 2v10q0 2-2 2H9q-2 0-2-2V10q0-2 2-2ZM3 16V4q0-2 2-2h10',
   next:'M4 12h16m-6-6 6 6-6 6',back:'M20 12H4m6 6-6-6 6-6',right:'m9 6 6 6-6 6',
   down:'m6 9 6 6 6-6',check:'m5 12 4 4L19 6',cancel:'M6 6l12 12M6 18 18 6',
   calendar:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2',
@@ -1726,13 +1779,54 @@ function result(){
     <p class="foot">章节来自精选公开资料，精读时间为估算值。<br>课程页面打不开时，可换课或复制资料搜索。</p></div>
   </main>`;
 }
+// The desktop search URL redirects mobile visitors to a missing page.
+const inWechat=/MicroMessenger/i.test(navigator.userAgent);
+const mobileBrowser=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)
+  ||navigator.userAgentData?.mobile||(navigator.maxTouchPoints>1 && /Macintosh/.test(navigator.userAgent))
+  ||matchMedia('(pointer: coarse) and (max-width: 760px)').matches;
+function searchControl(course,i){
+  if(inWechat||mobileBrowser){
+    return `<button class="search" data-a="search" data-i="${i}" aria-haspopup="dialog">${icon('search',15)}小红书搜课</button>`;
+  }
+  return `<a class="search" href="https://www.xiaohongshu.com/search_result?keyword=${encodeURIComponent(course.keyword)}" target="_blank" rel="noopener noreferrer">小红书搜课 ${icon('link',13)}</a>`;
+}
+function searchCourse({keyword}){
+  const appLink=`xhsdiscover://search/result?keyword=${encodeURIComponent(keyword)}`;
+  modal('小红书搜课',`<div class="course-search">
+    <p>${inWechat?'在微信里，先复制下方关键词，再打开小红书，粘贴到搜索框。':'如果没有跳到小红书，请复制关键词，在小红书里粘贴搜索。'}</p>
+    <label for="lookup">搜索关键词</label>
+    <textarea id="lookup" readonly rows="2" spellcheck="false">${safe(keyword)}</textarea>
+    ${inWechat?'':`<a class="primary full" href="${appLink}">打开小红书 App 搜索 ${icon('link',17)}</a>`}
+    <button class="${inWechat?'primary':'secondary'} full" data-a="copy" data-kind="keyword">${icon('copy',18)}复制关键词</button>
+  </div>`);
+}
+async function copyLookup(keyword){
+  const field=$('#lookup'),status=$('#status');
+  if(!field||!status)return;
+  let copied=false;
+  try{
+    await navigator.clipboard.writeText(field.value);
+    copied=true;
+  }catch{
+    if(!field.isConnected||!popup.open)return;
+    try{
+      field.focus({preventScroll:true});
+      field.select();
+      field.setSelectionRange(0,field.value.length);
+      copied=document.execCommand('copy');
+    }catch{}
+  }
+  if(!field.isConnected||!popup.open)return;
+  status.textContent=copied?(keyword?'关键词已复制，去小红书粘贴搜索吧':'已复制资料')
+    :'请长按或选中上方文字，手动复制';
+}
 function courseList(m){
   return m.courses.map((c,i)=>`<article class="course accent${i}" id="course${i}">
     <div class="label"><i></i>${phases[i]}</div><h3>${safe(c.title)}</h3>
     <div class="meta">${safe(c.source)} <span>·</span> 精读约 ${c.minutes} 分钟</div>
     <p>${safe(c.learn)}</p><div class="locate">${icon('book',16)}<span>${safe(c.chapter)}</span></div>
     <div class="actions"><a class="open" href="${safe(c.url)}" target="_blank" rel="noopener noreferrer">去学这一课 ${icon('link',16)}</a>
-    <a class="search" href="https://www.xiaohongshu.com/search_result?keyword=${encodeURIComponent(c.title)}" target="_blank" rel="noopener noreferrer">小红书搜课 ${icon('link',13)}</a>
+    ${searchControl(c,i)}
     <button class="swap" data-i="${i}" data-a="swap">${icon('swap',16)}换课</button>
     <button class="find" title="复制课程资料" aria-label="复制课程资料或查找帮助" data-i="${i}" data-a="find">更多</button></div>
   </article>`).join('');
@@ -1920,16 +2014,14 @@ document.addEventListener('click',async e=>{
     case 'replace':
       active.lessons[i]=Number(btn.dataset.n);save();popup.close();
       $('#courses').innerHTML=courseList(detail(active));updateDays();toast('课程和每日参考资料已更新');break;
+    case 'search':searchCourse(detail(active).courses[i]);break;
     case 'find':{
       const c=detail(active).courses[i];
       modal('找不到课程？',`<p>如果原网站无法打开，复制下方资料名与章节提示搜索，或选择另一门课。练习可以离线完成。</p>
        <textarea id="lookup" readonly rows="4">${safe(c.source+' '+c.title+'\n'+c.chapter+'\n'+c.url)}</textarea>
        <div class="duo"><button class="secondary" data-a="swap" data-i="${i}">换一课</button><button class="primary" data-a="copy">复制资料</button></div>`);break;
     }
-    case 'copy':{
-      const t=$('#lookup');t.select();
-      try{await navigator.clipboard.writeText(t.value);$('#status').textContent='已复制资料'}catch{if($('#status'))$('#status').textContent='文字已选中，请手动复制'}break;
-    }
+    case 'copy':await copyLookup(btn.dataset.kind==='keyword');break;
     case 'done':{
       active.done[i]=!active.done[i];save();
       const yes=active.done[i],next=firstOpen(active);
