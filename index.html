@@ -248,6 +248,13 @@ dialog[open]{animation:enter .18s ease-out}
 .modal-content{padding:22px 24px 24px}
 .modal-content p{line-height:1.8;margin-bottom:18px}
 .course-search label{font-size:var(--sub);font-weight:600;color:var(--blue)}
+.course-search strong{display:block;margin-bottom:10px;font-size:1.12em}
+.search-steps{padding:14px;margin:12px 0 17px;border-radius:14px;list-style:none;background:var(--soft);color:var(--body);counter-reset:step;font-size:var(--body-size)}
+.search-steps li{position:relative;padding-left:30px;line-height:1.7;counter-increment:step}
+.search-steps li+li{margin-top:11px}
+.search-steps li::before{content:counter(step);position:absolute;top:3px;left:0;background:var(--blue);color:white;text-align:center;border-radius:50%;width:22px;line-height:22px;font:700 14px/22px Arial}
+.search-steps b{color:var(--blue)}
+.course-search a.full{margin-bottom:20px}
 .course-search textarea{resize:none;background:var(--soft);border-color:var(--control);font-weight:600;user-select:text;-webkit-user-select:text}
 .course-search .full{min-height:50px}
 .option{width:100%;padding:16px;font-size:var(--body-size);min-height:70px;gap:8px;border-radius:14px}
@@ -1785,19 +1792,28 @@ const mobileBrowser=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)
   ||navigator.userAgentData?.mobile||(navigator.maxTouchPoints>1 && /Macintosh/.test(navigator.userAgent))
   ||matchMedia('(pointer: coarse) and (max-width: 760px)').matches;
 function searchControl(course,i){
-  if(inWechat||mobileBrowser){
+  if(inWechat){
+    const route=active.route,index=paths[route].courses.indexOf(course);
+    return `<a class="search" href="?xhs=${route}-${index}" data-transfer>${icon('search',15)}小红书搜课</a>`;
+  }
+  if(mobileBrowser){
     return `<button class="search" data-a="search" data-i="${i}" aria-haspopup="dialog">${icon('search',15)}小红书搜课</button>`;
   }
   return `<a class="search" href="https://www.xiaohongshu.com/search_result?keyword=${encodeURIComponent(course.keyword)}" target="_blank" rel="noopener noreferrer">小红书搜课 ${icon('link',13)}</a>`;
 }
-function searchCourse({keyword}){
+function searchCourse({keyword,title},canTransfer=true){
   const appLink=`xhsdiscover://search/result?keyword=${encodeURIComponent(keyword)}`;
+  const desktopLink=`https://www.xiaohongshu.com/search_result?keyword=${encodeURIComponent(keyword)}`;
   modal('小红书搜课',`<div class="course-search">
-    <p>${inWechat?'在微信里，先复制下方关键词，再打开小红书，粘贴到搜索框。':'如果没有跳到小红书，请复制关键词，在小红书里粘贴搜索。'}</p>
+    <strong>${safe(title)}</strong>
+    ${inWechat&&canTransfer?`<ol class="search-steps">
+      <li>点微信右上角「···」<br>选择<b>「在浏览器中打开」</b></li>
+      <li>在浏览器里点<br><b>「打开小红书 App 搜索」</b></li>
+    </ol>`:`<p>${inWechat?'当前页面无法切换浏览器，请复制下方关键词，到小红书粘贴搜索。':'如果没有安装小红书或无法打开，可复制下方关键词手动搜索。'}</p>`}
+    ${inWechat?'':mobileBrowser?`<a class="primary full" href="${appLink}">打开小红书 App 搜索 ${icon('link',17)}</a>`:`<a class="primary full" href="${desktopLink}" rel="noreferrer">打开小红书网页搜索 ${icon('link',17)}</a>`}
     <label for="lookup">搜索关键词</label>
     <textarea id="lookup" readonly rows="2" spellcheck="false">${safe(keyword)}</textarea>
-    ${inWechat?'':`<a class="primary full" href="${appLink}">打开小红书 App 搜索 ${icon('link',17)}</a>`}
-    <button class="${inWechat?'primary':'secondary'} full" data-a="copy" data-kind="keyword">${icon('copy',18)}复制关键词</button>
+    <button class="secondary full" data-a="copy" data-kind="keyword">${icon('copy',18)}复制关键词</button>
   </div>`);
 }
 async function copyLookup(keyword){
@@ -2041,7 +2057,48 @@ document.addEventListener('click',async e=>{
     case 'download':case 'share':await exportPNG(a==='share');break;
   }
 });
+// A full navigation gives WeChat a real URL to hand off. Share only the
+// public course key. Never accept a URL, arbitrary search term or HTML.
+const transferKey=new URLSearchParams(location.search).get('xhs');
+function lookupCourse(code){
+  const parts=/^([a-z]+)-(\d{1,2})$/.exec(code||'');
+  if(!parts||!directions.includes(parts[1]))return null;
+  return paths[parts[1]].courses[Number(parts[2])]||null;
+}
+document.addEventListener('click',e=>{
+  const link=e.target.closest('a[data-transfer]');
+  if(!link||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  // Don't navigate away from unsaved work, including when storage is blocked.
+  if(!volatile&&navigator.onLine!==false){
+    try{sessionStorage.setItem('ai7.return',link.search);return}catch{}
+  }
+  e.preventDefault();
+  const course=lookupCourse(new URLSearchParams(link.search).get('xhs'));
+  if(course)searchCourse(course,false);
+});
+const transferCourse=lookupCourse(transferKey);
 go(history.state?.page&&history.state.page!=='loading'?history.state:{page:'home'},true);
+if(transferCourse){
+  let returnToPlan=inWechat&&history.state?.returnToPlan===true;
+  try{
+    if(inWechat&&sessionStorage.getItem('ai7.return')===location.search&&history.length>1){
+      returnToPlan=true;
+      history.replaceState({...state,returnToPlan:true},'');
+    }
+    sessionStorage.removeItem('ai7.return');
+  }catch{}
+  const openTransfer=()=>{
+    searchCourse(transferCourse);
+    popup.addEventListener('close',()=>{
+      if(returnToPlan){ history.back();return; }
+      try{history.replaceState(state,'',location.pathname)}catch{}
+    },{once:true});
+  };
+  openTransfer();
+  window.addEventListener('pageshow',e=>{
+    if(e.persisted&&!popup.open&&location.search)openTransfer();
+  });
+}
 
 </script>
 </body>
